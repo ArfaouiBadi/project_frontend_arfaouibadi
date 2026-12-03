@@ -1,8 +1,10 @@
 import { Link, NavLink } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 
 export default function Header() {
   const { count } = useCart();
+  const { user } = useAuth();
 
   return (
     <header className="site-header">
@@ -14,6 +16,8 @@ export default function Header() {
           <NavLink to="/" end>
             Catalogue
           </NavLink>
+          {user?.role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
+          {user ? <NavLink to="/account">Mon compte</NavLink> : <NavLink to="/login">Connexion</NavLink>}
           {/* id is the landing target of the fly-to-cart animation (lib/motion.ts) */}
           <NavLink to="/cart" id="cart-button" className="cart-link" aria-label={`Panier, ${count} article${count > 1 ? 's' : ''}`}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">

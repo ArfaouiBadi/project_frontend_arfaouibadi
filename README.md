@@ -66,8 +66,22 @@ Catalogue ──ajout──▶ Panier (MongoDB) ──▶ POST /api/checkout
 | POST | `/api/checkout` | Crée la commande et le PaymentIntent `{ cartId }` → `{ orderId, clientSecret }` |
 | GET | `/api/orders/:id` | Statut et contenu d'une commande |
 | POST | `/api/webhooks/stripe` | Webhook Stripe (signature vérifiée) |
+| POST | `/api/auth/register` | Crée un compte client `{ name, email, password }` → `{ token, user }` |
+| POST | `/api/auth/login` | Connexion `{ email, password }` → `{ token, user }` |
+| GET | `/api/auth/me` | Utilisateur connecté *(connexion requise)* |
+| GET | `/api/orders/mine` | Commandes du client connecté *(connexion requise)* |
+| GET | `/api/admin/stats` | Chiffre d'affaires, CA par jour, meilleures ventes, stock faible *(admin)* |
+| POST / PUT / DELETE | `/api/admin/products[/:id]` | Création, modification, suppression de produits *(admin)* |
+| GET | `/api/admin/orders?status=` | Toutes les commandes avec le client *(admin)* |
+| GET | `/api/admin/users` | Comptes, commandes payées et montant dépensé *(admin)* |
 
-Les erreurs sont renvoyées au format `{ "error": "message" }` avec le code HTTP adapté (400 validation, 404 introuvable, 409 stock insuffisant, 500 erreur interne).
+Les routes protégées attendent l'en-tête `Authorization: Bearer <token>`. Les erreurs sont renvoyées au format `{ "error": "message" }` avec le code HTTP adapté (400 validation, 401 non connecté, 403 réservé aux admins, 404 introuvable, 409 conflit, 502 Stripe indisponible, 500 erreur interne).
+
+### Comptes et administration
+
+- **Clients** : inscription et connexion (`/register`, `/login`), page « Mon compte » avec l'historique des commandes. La commande sans compte reste possible ; une commande passée connecté est liée au client.
+- **Administrateur** : le compte admin n'est jamais créé par le formulaire public (qui crée toujours un client). Il est créé par `npm run create-admin` à partir de `ADMIN_EMAIL` / `ADMIN_PASSWORD` dans `backend/.env`.
+- **Tableau de bord** (`/admin`) : vue d'ensemble (indicateurs, graphique du chiffre d'affaires sur 14 jours, meilleures ventes, alertes de stock), gestion des produits (ajout, modification, suppression, recherche), commandes filtrables par statut, liste des clients.
 
 ## Choix techniques
 
@@ -82,9 +96,10 @@ Les erreurs sont renvoyées au format `{ "error": "message" }` avec le code HTTP
 - **Données réelles** : noms, marques et photos détourées des produits proviennent du jeu de données public [DummyJSON](https://dummyjson.com) ; les fiches techniques, descriptions en français et prix en euros ont été rédigés à la main (les poids et garanties du jeu de données sont aléatoires). Le tout est figé dans `backend/src/data/products.json` pour un seed reproductible.
 - **Animations (GSAP + [React Bits](https://reactbits.dev))** : une seule séquence d'ouverture (titre lettre par lettre avec `SplitText`, produit éclairé par `LightRays`), puis des animations qui répondent aux actions : filtres du catalogue réarrangés avec GSAP Flip, photo qui « vole » vers le panier, ligne du panier qui se replie à la suppression, coche dessinée à la confirmation du paiement. Composants React Bits utilisés : SplitText, LightRays, LogoLoop, SpotlightCard, Magnet, AnimatedContent (licence MIT + Commons Clause, mention conservée dans chaque fichier). Toutes les animations sont désactivées si le système demande de réduire les animations (`prefers-reduced-motion`).
 - **Typographie** : une seule famille, Archivo, dont l'axe de largeur est exploité (titres très étendus, texte courant normal, prix en chiffres tabulaires).
+- **Authentification JWT** : mots de passe hachés avec `scrypt` (module `crypto` de Node, sel aléatoire, comparaison en temps constant) ; jeton signé valable 7 jours. Le rôle est relu en base à chaque requête : retirer les droits d'un admin prend effet immédiatement. Le même message d'erreur est renvoyé pour un e-mail inconnu ou un mauvais mot de passe. Les protections côté front (routes `/admin`, `/account`) sont un confort : l'API vérifie les droits à chaque appel.
 - **Tests sans dépendances externes** : MongoDB en mémoire (`mongodb-memory-server`) ; Stripe : vrai SDK avec appel réseau mocké, et signatures de webhook générées comme le fait Stripe (la vérification est donc réellement testée).
 
-Bonus réalisés : décrémentation du stock après paiement, page de suivi de commande (`/orders/:id`), fiche produit avec galerie et caractéristiques (`/products/:id`).
+Bonus réalisés : décrémentation du stock après paiement, page de suivi de commande (`/orders/:id`), fiche produit avec galerie et caractéristiques (`/products/:id`), authentification JWT avec commandes liées au client, tableau de bord d'administration.
 
 ## Installation locale
 
@@ -102,6 +117,9 @@ MONGODB_URI=mongodb+srv://...           # chaîne de connexion Atlas
 STRIPE_SECRET_KEY=sk_test_...           # Dashboard Stripe > Développeurs > Clés API
 STRIPE_WEBHOOK_SECRET=whsec_...         # affiché par `stripe listen` (voir ci-dessous)
 CLIENT_URL=http://localhost:5173
+JWT_SECRET=...                          # longue chaîne aléatoire (voir .env.example)
+ADMIN_EMAIL=...                         # compte admin créé par `npm run create-admin`
+ADMIN_PASSWORD=...                      # 8 caractères minimum
 ```
 
 Créer `frontend/.env` à partir de `frontend/.env.example` :
@@ -111,10 +129,11 @@ VITE_API_URL=http://localhost:5000/api
 VITE_STRIPE_PUBLISHABLE_KEY=pk_test_...
 ```
 
-Insérer les produits de démonstration puis lancer l'API et le front ensemble :
+Insérer le catalogue, créer le compte administrateur, puis lancer l'API et le front ensemble :
 
 ```bash
 npm run seed
+npm run create-admin -w backend
 npm run dev
 ```
 
@@ -155,8 +174,8 @@ Front : http://localhost:8080 — API : http://localhost:5000/api
 ## Tests
 
 ```bash
-npm test -w backend    # 26 tests : produits, données du seed, panier, checkout, webhook, commandes
-npm test -w frontend   # 32 tests : appels API, catalogue, fiche produit, panier, paiement, confirmation
+npm test -w backend    # 46 tests : produits, données du seed, panier, checkout, webhook, commandes, comptes, administration
+npm test -w frontend   # 45 tests : appels API, catalogue, fiche produit, panier, paiement, confirmation, connexion, administration
 ```
 
 ## CI/CD
@@ -176,7 +195,8 @@ Créer un cluster gratuit, un utilisateur, et autoriser l'accès réseau (`0.0.0
 
 ### 2. Backend sur Render
 - New > Blueprint, sélectionner le dépôt (`render.yaml` est détecté), ou New > Web Service avec *Root Directory* `backend`, build `npm install --omit=dev`, start `npm start`.
-- Variables : `MONGODB_URI`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `CLIENT_URL` (URL Vercel du front).
+- Variables : `MONGODB_URI`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `CLIENT_URL` (URL Vercel du front), `JWT_SECRET` (longue chaîne aléatoire ; générée automatiquement avec le Blueprint).
+- Créer le compte admin une fois, depuis votre poste : `ADMIN_EMAIL`, `ADMIN_PASSWORD` et le `MONGODB_URI` d'Atlas dans `backend/.env`, puis `npm run create-admin -w backend`.
 - Settings > Deploy Hook : copier l'URL dans le secret GitHub `RENDER_DEPLOY_HOOK_URL`.
 - Lancer le seed une fois depuis le Shell Render : `node src/seed.js`.
 
