@@ -1,0 +1,21 @@
+# Render Blueprint for the API. Secrets (sync: false) are entered in the Render dashboard.
+services:
+  - type: web
+    name: techshop-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: false # deploys are triggered by the GitHub Actions pipeline after tests pass
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: MONGODB_URI
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: CLIENT_URL
+        sync: false

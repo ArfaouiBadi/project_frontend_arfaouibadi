@@ -1,0 +1,47 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Backend tests (Jest + Supertest + in-memory MongoDB)
+        run: npm test -w backend
+      - name: Frontend tests (Jest + Testing Library)
+        run: npm test -w frontend
+      - name: Type-check and build frontend
+        run: npm run build
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -f backend/Dockerfile -t techshop-api .
+      - run: docker build -f frontend/Dockerfile -t techshop-web .
+
+  deploy:
+    needs: docker
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      # Deploy hooks are secret URLs created in the Render / Vercel dashboards.
+      # A missing secret skips that deploy instead of failing the pipeline.
+      - name: Deploy backend (Render)
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: '[ -z "$HOOK" ] && echo "RENDER_DEPLOY_HOOK_URL not set, skipping" || curl -fsS -X POST "$HOOK"'
+      - name: Deploy frontend (Vercel)
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: '[ -z "$HOOK" ] && echo "VERCEL_DEPLOY_HOOK_URL not set, skipping" || curl -fsS -X POST "$HOOK"'
