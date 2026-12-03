@@ -756,11 +756,11 @@ sequenceDiagram
 
 ```mermaid
 stateDiagram-v2
-    [*] --> pending : POST /api/checkout\n(commande créée)
+    [*] --> pending : POST /api/checkout<br/>(commande créée)
     pending --> failed : création du PaymentIntent impossible
     pending --> failed : webhook payment_intent.payment_failed
     pending --> paid : webhook payment_intent.succeeded
-    failed --> paid : nouvel essai réussi\nsur le même PaymentIntent
+    failed --> paid : nouvel essai réussi<br/>sur le même PaymentIntent
     paid --> paid : webhook rejoué (ignoré)
     paid --> [*]
 ```
@@ -773,7 +773,7 @@ stateDiagram-v2
 stateDiagram-v2
     [*] --> Vide : premier « Ajouter au panier »
     Vide --> Rempli : ajout d'un article
-    Rempli --> Rempli : ajout, quantité, suppression\n(expiration repoussée de 7 jours)
+    Rempli --> Rempli : ajout, quantité, suppression<br/>(expiration repoussée de 7 jours)
     Rempli --> Vide : dernier article supprimé
     Rempli --> Supprimé : paiement confirmé (webhook)
     Vide --> Expiré : 7 jours sans modification (index TTL)

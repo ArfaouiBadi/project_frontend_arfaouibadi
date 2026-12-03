@@ -2,7 +2,7 @@
 
 Boutique en ligne de produits informatiques : catalogue, panier, paiement Stripe (mode test) et confirmation de commande.
 
-📘 **Documentation technique complète** (cas d'utilisation, diagrammes de classes, de séquence et d'états, API, sécurité, tests) : [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md). 🎬 Vidéo de présentation : [video/renders/techshop-presentation.mp4](video/renders/techshop-presentation.mp4).
+📘 **Documentation technique complète** (cas d'utilisation, diagrammes de classes, de séquence et d'états, API, sécurité, tests) : [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md), aussi en PDF : [docs/TechShop-Documentation.pdf](docs/TechShop-Documentation.pdf). 🎬 Vidéo de présentation : [video/renders/techshop-presentation.mp4](video/renders/techshop-presentation.mp4).
 
 **Stack :** React 19 + TypeScript (Vite) · GSAP + React Bits (animations) · Node.js 24 + Express 5 · MongoDB Atlas (Mongoose) · Stripe (PaymentIntents + Elements + webhooks) · Jest · Docker · GitHub Actions · Render / Vercel.
 
