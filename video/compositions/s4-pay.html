@@ -1,0 +1,351 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s4-world {
+      position: absolute;
+      inset: 0;
+    }
+    #s4-ground {
+      position: absolute;
+      inset: -30px;
+      background: var(--ground);
+    }
+    /* The "Passer au paiement" button grows into this plate, then lifts away */
+    #s4-plate {
+      position: absolute;
+      inset: 0;
+      background: var(--cobalt);
+      z-index: 70;
+    }
+    .s4-title {
+      position: absolute;
+      left: 140px;
+      top: 330px;
+      font-family: var(--font-display);
+      font-size: 76px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    #s4-app {
+      position: absolute;
+      left: 800px;
+      top: 70px;
+      width: 1240px;
+      height: 1100px;
+      border-radius: 30px 0 0 0;
+      background: var(--lab);
+      box-shadow: 0 40px 90px -40px rgba(14, 22, 51, 0.45);
+      overflow: hidden;
+      font-family: var(--font-body);
+      color: var(--ink);
+    }
+    .s4-header {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1240px;
+      height: 100px;
+      background: var(--ink);
+    }
+    .s4-wordmark {
+      position: absolute;
+      left: 44px;
+      top: 30px;
+      font-family: var(--font-display);
+      font-size: 34px;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .s4-nav {
+      position: absolute;
+      top: 34px;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--on-ink-muted);
+    }
+    .s4-cart {
+      position: absolute;
+      left: 880px;
+      top: 20px;
+      width: 222px;
+      height: 60px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 26px;
+      font-weight: 600;
+    }
+    .s4-cart svg {
+      position: absolute;
+      left: 20px;
+      top: 16px;
+    }
+    .s4-badge {
+      position: absolute;
+      left: 166px;
+      top: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--cobalt);
+      font-size: 22px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .s4-h2 {
+      position: absolute;
+      left: 48px;
+      top: 136px;
+      font-family: var(--font-display);
+      font-size: 66px;
+      letter-spacing: -0.03em;
+    }
+    .s4-card {
+      position: absolute;
+      border-radius: 30px;
+      background: var(--surface);
+      box-shadow: 0 2px 3px rgba(14, 22, 51, 0.05), 0 26px 56px -30px rgba(14, 22, 51, 0.28);
+    }
+    .s4-abs {
+      position: absolute;
+    }
+    /* Stripe Payment Element look */
+    .s4-label {
+      position: absolute;
+      font-size: 20px;
+      font-weight: 500;
+      color: #30313d;
+    }
+    .s4-input {
+      position: absolute;
+      height: 64px;
+      border-radius: 10px;
+      border: 1px solid #e0e0e6;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      font-size: 26px;
+      color: #30313d;
+    }
+    .s4-input .ph,
+    .s4-input .val {
+      position: absolute;
+      left: 20px;
+      top: 15px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .s4-input .ph {
+      color: #a3a7b3;
+    }
+    #s4-pay {
+      position: absolute;
+      left: 32px;
+      top: 500px;
+      width: 636px;
+      height: 76px;
+      border-radius: 999px;
+      background: var(--cobalt);
+      color: #fff;
+      font-size: 26px;
+      font-weight: 650;
+    }
+    #s4-pay span {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+    #s4-spinner {
+      position: absolute;
+      left: 170px;
+      top: 24px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+    }
+    .cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      z-index: 60;
+    }
+    .cursor svg {
+      position: absolute;
+      left: -5px;
+      top: -3px;
+      filter: drop-shadow(0 6px 10px rgba(14, 22, 51, 0.35));
+    }
+    .cursor .ripple {
+      position: absolute;
+      left: -34px;
+      top: -34px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(50, 70, 255, 0.35);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div id="s4-clip" class="clip" data-start="0" data-duration="9.18" data-layout-allow-overflow style="position: absolute; inset: 0">
+      <div id="s4-world">
+        <div id="s4-ground"></div>
+        <h2 id="s4-title" class="s4-title">Paiement<br />sécurisé<br />par Stripe</h2>
+
+        <div id="s4-app">
+          <div class="s4-header">
+            <span class="s4-wordmark">TechShop</span>
+            <span class="s4-nav" style="left: 560px">Catalogue</span>
+            <span class="s4-nav" style="left: 732px">Connexion</span>
+            <div class="s4-cart">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="9.5" cy="19.5" r="1.4" fill="currentColor" />
+                <circle cx="17" cy="19.5" r="1.4" fill="currentColor" />
+              </svg>
+              <span class="s4-abs" style="left: 58px; top: 13px">Panier</span>
+              <span class="s4-badge">2</span>
+            </div>
+          </div>
+
+          <div class="s4-h2">Paiement</div>
+
+          <!-- Stripe's card form, test mode -->
+          <div class="s4-card" style="left: 48px; top: 240px; width: 700px; height: 640px">
+            <div class="s4-abs" style="left: 32px; top: 28px; width: 210px; height: 76px; border: 2px solid var(--cobalt); border-radius: 12px; color: var(--cobalt); font-size: 22px; font-weight: 650">
+              <svg class="s4-abs" style="left: 18px; top: 14px" width="34" height="26" viewBox="0 0 34 26" fill="none"><rect x="1.5" y="1.5" width="31" height="23" rx="4" stroke="currentColor" stroke-width="2.5" /><path d="M1.5 9h31" stroke="currentColor" stroke-width="3" /></svg>
+              <span class="s4-abs" style="left: 18px; top: 42px">Carte</span>
+            </div>
+            <span class="s4-label" style="left: 32px; top: 128px">Numéro de carte</span>
+            <div id="s4-num-box" class="s4-input" style="left: 32px; top: 160px; width: 636px">
+              <span id="s4-num-ph" class="ph">1234 1234 1234 1234</span>
+              <span id="s4-num" class="val"></span>
+            </div>
+            <span class="s4-label" style="left: 32px; top: 248px">Date d'expiration</span>
+            <div id="s4-exp-box" class="s4-input" style="left: 32px; top: 280px; width: 306px">
+              <span id="s4-exp-ph" class="ph">MM / AA</span>
+              <span id="s4-exp" class="val"></span>
+            </div>
+            <span class="s4-label" style="left: 362px; top: 248px">Code de sécurité</span>
+            <div id="s4-cvc-box" class="s4-input" style="left: 362px; top: 280px; width: 306px">
+              <span id="s4-cvc-ph" class="ph">CVC</span>
+              <span id="s4-cvc" class="val"></span>
+            </div>
+            <span class="s4-label" style="left: 32px; top: 368px">Pays</span>
+            <div class="s4-input" style="left: 32px; top: 400px; width: 636px">
+              <span class="val">France</span>
+              <svg class="s4-abs" style="right: 22px; top: 24px" width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M2 3l8 8 8-8" stroke="#30313d" stroke-width="2.5" stroke-linecap="round" /></svg>
+            </div>
+            <div id="s4-pay">
+              <span id="s4-pay-label">Payer 1 158,00 €</span>
+              <span id="s4-pay-busy" style="padding-left: 40px">Paiement en cours…</span>
+              <div id="s4-spinner"></div>
+            </div>
+          </div>
+
+          <div class="s4-card" style="left: 772px; top: 240px; width: 330px; height: 500px; font-size: 20px">
+            <span class="s4-abs" style="left: 24px; top: 26px; font-size: 24px; font-weight: 700">Votre commande</span>
+            <div class="s4-abs" style="left: 24px; top: 78px; width: 64px; height: 64px; border-radius: 12px; background: var(--stage)">
+              <img src="assets/products/airpods-max.webp" alt="" style="width: 100%; height: 100%; object-fit: contain; padding: 6px" />
+            </div>
+            <span class="s4-abs" style="left: 104px; top: 78px; width: 210px; font-weight: 600; line-height: 1.25">AirPods Max Argent × 2</span>
+            <span class="s4-abs" style="left: 104px; top: 134px; font-weight: 800">1 158,00 €</span>
+            <span class="s4-abs" style="left: 24px; top: 190px">Livraison</span>
+            <span class="s4-abs" style="left: 206px; top: 190px; width: 100px; text-align: right">Offerte</span>
+            <span class="s4-abs" style="left: 24px; top: 236px; font-weight: 650; font-size: 22px">Total</span>
+            <span class="s4-abs" style="left: 126px; top: 230px; width: 180px; text-align: right; font-weight: 800; font-size: 28px">1 158,00 €</span>
+            <span class="s4-abs" style="left: 24px; top: 300px; width: 282px; font-size: 18px; line-height: 1.45; color: var(--muted)">Mode test Stripe : carte 4242 4242 4242 4242, n'importe quelle date future et n'importe quel CVC.</span>
+          </div>
+        </div>
+
+        <div id="s4-cursor" class="cursor">
+          <span id="s4-ripple" class="ripple"></span>
+          <svg width="46" height="64" viewBox="0 0 18 25"><path d="M1.5 1.5v19.2l5-4.6 3.6 7.6 3.1-1.4-3.5-7.4h6.8z" fill="#fff" stroke="#0e1633" stroke-width="1.5" stroke-linejoin="round" /></svg>
+        </div>
+      </div>
+      <div id="s4-plate"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const cursorTo = (x, y, at, duration = 0.8) => tl.to('#s4-cursor', { x, y, duration, ease: 'power3.inOut' }, at);
+      const click = (at) => {
+        tl.fromTo('#s4-cursor svg', { scale: 1 }, { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1, ease: 'power2.out', transformOrigin: '5px 3px' }, at);
+        tl.fromTo('#s4-ripple', { scale: 0.2, opacity: 0.7 }, { scale: 2.2, opacity: 0, duration: 0.45, ease: 'power2.out' }, at);
+      };
+      // Types `text` into `id` between `from` and `to`, one character at a time
+      const type = (id, text, from, to) => {
+        const state = { n: 0 };
+        tl.fromTo(
+          state,
+          { n: 0 },
+          {
+            n: text.length,
+            duration: to - from,
+            ease: 'none',
+            onUpdate: () => {
+              document.getElementById(id).textContent = text.slice(0, Math.round(state.n));
+            },
+          },
+          from,
+        );
+        tl.set(`#${id}-ph`, { opacity: 0 }, from);
+      };
+      const focus = (box, at, on = true) =>
+        tl.to(box, { borderColor: on ? '#3246ff' : '#e0e0e6', boxShadow: on ? '0 0 0 4px rgba(50,70,255,0.18)' : '0 1px 2px rgba(0,0,0,0.04)', duration: 0.12 }, at);
+
+      // Enter: the cart's "Passer au paiement" button grows to fill the frame, then lifts away
+      tl.fromTo(
+        '#s4-plate',
+        { clipPath: 'inset(730px 44px 280px 880px round 35px)' },
+        { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 0.5, ease: 'power3.inOut' },
+        0,
+      );
+      tl.fromTo('#s4-world', { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.5);
+      tl.fromTo('#s4-plate', { y: 0 }, { y: -1080, duration: 0.45, ease: 'power3.inOut' }, 0.55);
+      tl.fromTo('#s4-ground', { scale: 1 }, { scale: 1.025, duration: 9.18, ease: 'sine.inOut' }, 0);
+      tl.set(['#s4-pay-busy', '#s4-spinner'], { opacity: 0 }, 0);
+      tl.set('#s4-cursor', { x: 1378, y: 767 }, 0);
+
+      tl.fromTo('#s4-title', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.3, ease: 'power3.out' }, 0.98);
+
+      // Card number (Stripe's test card), then expiry and CVC; Stripe moves the focus on its own
+      cursorTo(1000, 502, 1.12, 0.7);
+      click(2.1);
+      focus('#s4-num-box', 2.1);
+      type('s4-num', '4242 4242 4242 4242', 2.24, 3.84);
+      focus('#s4-num-box', 4.2, false);
+      focus('#s4-exp-box', 4.2);
+      type('s4-exp', '12 / 28', 4.2, 4.7);
+      focus('#s4-exp-box', 5.18, false);
+      focus('#s4-cvc-box', 5.18);
+      type('s4-cvc', '123', 5.18, 5.45);
+
+      // Pay
+      cursorTo(1198, 848, 6.02, 0.75);
+      focus('#s4-cvc-box', 7.28, false);
+      click(7.28);
+      tl.fromTo('#s4-pay', { scale: 1 }, { scale: 0.97, duration: 0.08, yoyo: true, repeat: 1 }, 7.28);
+      tl.set('#s4-pay-label', { opacity: 0 }, 7.3);
+      tl.set(['#s4-pay-busy', '#s4-spinner'], { opacity: 1 }, 7.3);
+      tl.fromTo('#s4-spinner', { rotation: 0 }, { rotation: 720, duration: 1.85, ease: 'none' }, 7.3);
+
+      // Exit: whip to the left
+      tl.to('#s4-world', { x: -1920, filter: 'blur(14px)', duration: 0.5, ease: 'power3.in' }, 8.68);
+
+      window.__timelines['s4'] = tl;
+    })();
+  </script>
+</template>

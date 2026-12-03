@@ -1,0 +1,378 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s2-world {
+      position: absolute;
+      inset: 0;
+    }
+    #s2-ground {
+      position: absolute;
+      inset: -30px;
+      background: var(--ground);
+    }
+    .s2-title {
+      position: absolute;
+      left: 140px;
+      top: 330px;
+      font-family: var(--font-display);
+      font-size: 76px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    /* The app, rebuilt at 1.4x from the site's CSS; bleeds off the right and bottom edges */
+    #s2-app {
+      position: absolute;
+      left: 800px;
+      top: 70px;
+      width: 1240px;
+      height: 1100px;
+      border-radius: 30px 0 0 0;
+      background: var(--lab);
+      box-shadow: 0 40px 90px -40px rgba(14, 22, 51, 0.45);
+      overflow: hidden;
+      font-family: var(--font-body);
+      color: var(--ink);
+    }
+    .s2-header {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1240px;
+      height: 100px;
+      background: var(--ink);
+    }
+    .s2-wordmark {
+      position: absolute;
+      left: 44px;
+      top: 30px;
+      font-family: var(--font-display);
+      font-size: 34px;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .s2-nav {
+      position: absolute;
+      top: 34px;
+      font-size: 26px;
+      font-weight: 600;
+    }
+    #s2-cart {
+      position: absolute;
+      left: 880px;
+      top: 20px;
+      width: 222px;
+      height: 60px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 26px;
+      font-weight: 600;
+    }
+    #s2-cart svg {
+      position: absolute;
+      left: 20px;
+      top: 16px;
+    }
+    #s2-cart .label {
+      position: absolute;
+      left: 58px;
+      top: 13px;
+    }
+    #s2-badge {
+      position: absolute;
+      left: 166px;
+      top: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--cobalt);
+      font-size: 22px;
+      font-weight: 800;
+    }
+    #s2-badge span {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+    .s2-h2 {
+      position: absolute;
+      left: 48px;
+      top: 136px;
+      font-family: var(--font-display);
+      font-size: 66px;
+      letter-spacing: -0.03em;
+    }
+    .s2-count {
+      position: absolute;
+      left: 470px;
+      top: 166px;
+      font-size: 26px;
+      color: var(--muted);
+    }
+    .s2-chip {
+      position: absolute;
+      top: 250px;
+      height: 56px;
+      border-radius: 999px;
+      border: 2px solid var(--silver);
+      font-size: 23px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+    }
+    .s2-card {
+      position: absolute;
+      top: 340px;
+      width: 340px;
+      height: 560px;
+      border-radius: 30px;
+      background: var(--surface);
+      box-shadow: 0 2px 3px rgba(14, 22, 51, 0.05), 0 26px 56px -30px rgba(14, 22, 51, 0.28);
+    }
+    .s2-card .media {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      width: 316px;
+      height: 316px;
+      border-radius: 22px;
+      background: radial-gradient(70% 60% at 50% 45%, #fff 0%, var(--stage) 100%);
+    }
+    .s2-card img,
+    #s2-flyer {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 12%;
+    }
+    .s2-card .brand {
+      position: absolute;
+      left: 22px;
+      top: 344px;
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .s2-card .name {
+      position: absolute;
+      left: 22px;
+      top: 374px;
+      width: 300px;
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .s2-card .stock {
+      position: absolute;
+      left: 22px;
+      top: 450px;
+      font-size: 21px;
+      color: var(--success);
+    }
+    .s2-card .price {
+      position: absolute;
+      left: 22px;
+      top: 500px;
+      font-size: 27px;
+      font-weight: 800;
+    }
+    .s2-card .btn {
+      position: absolute;
+      left: 150px;
+      top: 488px;
+      width: 170px;
+      height: 52px;
+      border-radius: 999px;
+      background: var(--cobalt);
+      color: #fff;
+      font-size: 19px;
+      font-weight: 650;
+      display: grid;
+      place-items: center;
+    }
+    #s2-flyer-box {
+      position: absolute;
+      left: 424px;
+      top: 352px;
+      width: 316px;
+      height: 316px;
+      z-index: 20;
+    }
+    .cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      z-index: 60;
+    }
+    .cursor svg {
+      position: absolute;
+      left: -5px;
+      top: -3px;
+      filter: drop-shadow(0 6px 10px rgba(14, 22, 51, 0.35));
+    }
+    .cursor .ripple {
+      position: absolute;
+      left: -34px;
+      top: -34px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(50, 70, 255, 0.35);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+    <div id="s2-clip" class="clip" data-start="0" data-duration="10.02" data-layout-allow-overflow style="position: absolute; inset: 0">
+      <div id="s2-world">
+        <div id="s2-ground"></div>
+
+        <h2 id="s2-title-a" class="s2-title">21 produits,<br />de vraies<br />marques</h2>
+        <h2 id="s2-title-b" class="s2-title" data-layout-allow-occlusion>Un clic,<br />c'est dans<br />le panier</h2>
+
+        <div id="s2-app">
+          <div class="s2-header">
+            <span class="s2-wordmark">TechShop</span>
+            <span class="s2-nav" style="left: 560px; color: #fff">Catalogue</span>
+            <span class="s2-nav" style="left: 732px; color: var(--on-ink-muted)">Connexion</span>
+            <div id="s2-cart">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="9.5" cy="19.5" r="1.4" fill="currentColor" />
+                <circle cx="17" cy="19.5" r="1.4" fill="currentColor" />
+              </svg>
+              <span class="label">Panier</span>
+              <div id="s2-badge"><span id="s2-badge-0">0</span><span id="s2-badge-1">1</span></div>
+            </div>
+          </div>
+
+          <div class="s2-h2">Catalogue</div>
+          <span id="s2-count-21" class="s2-count">21 produits</span>
+          <span id="s2-count-5" class="s2-count">5 produits</span>
+
+          <div id="s2-chip-tout" class="s2-chip" style="left: 48px; width: 106px; background: var(--ink); border-color: var(--ink); color: #fff">Tout</div>
+          <div class="s2-chip" style="left: 166px; width: 202px">Ordinateurs</div>
+          <div class="s2-chip" style="left: 380px; width: 202px">Smartphones</div>
+          <div class="s2-chip" style="left: 594px; width: 176px">Tablettes</div>
+          <div id="s2-chip-audio" class="s2-chip" style="left: 782px; width: 120px">Audio</div>
+          <div class="s2-chip" style="left: 914px; width: 200px">Accessoires</div>
+
+          <div id="s2-card-airpods" class="s2-card" style="left: 48px">
+            <div class="media"><img src="assets/products/airpods.webp" alt="" /></div>
+            <p class="brand">Apple</p>
+            <p class="name">AirPods (2e génération)</p>
+            <p class="stock">En stock</p>
+            <span class="price">149,00 €</span>
+            <span class="btn">Ajouter au panier</span>
+          </div>
+          <div id="s2-card-max" class="s2-card" style="left: 412px">
+            <div class="media"><img src="assets/products/airpods-max.webp" alt="" /></div>
+            <p class="brand">Apple</p>
+            <p class="name">AirPods Max Argent</p>
+            <p class="stock">En stock</p>
+            <span class="price">579,00 €</span>
+            <span id="s2-add" class="btn">Ajouter au panier</span>
+          </div>
+          <div id="s2-card-watch" class="s2-card" style="left: 776px">
+            <div class="media"><img src="assets/products/apple-watch.webp" alt="" /></div>
+            <p class="brand">Apple</p>
+            <p class="name">Apple Watch Series 4 Or</p>
+            <p class="stock">En stock</p>
+            <span class="price">399,00 €</span>
+            <span class="btn">Ajouter au panier</span>
+          </div>
+          <div id="s2-card-homepod" class="s2-card" style="left: 776px">
+            <div class="media"><img src="assets/products/homepod-mini.webp" alt="" /></div>
+            <p class="brand">Apple</p>
+            <p class="name">HomePod mini Gris sidéral</p>
+            <p class="stock">En stock</p>
+            <span class="price">99,00 €</span>
+            <span class="btn">Ajouter au panier</span>
+          </div>
+          <div class="s2-card s2-row2" style="left: 48px; top: 924px">
+            <div class="media"><img src="assets/products/ipad-mini.webp" alt="" /></div>
+          </div>
+          <div class="s2-card s2-row2" style="left: 412px; top: 924px">
+            <div class="media"><img src="assets/products/iphone-13-pro.webp" alt="" /></div>
+          </div>
+          <div class="s2-card s2-row2" style="left: 776px; top: 924px">
+            <div class="media"><img src="assets/products/macbook-pro.webp" alt="" /></div>
+          </div>
+
+          <div id="s2-flyer-box" data-layout-allow-occlusion><img id="s2-flyer" src="assets/products/airpods-max.webp" alt="" /></div>
+        </div>
+
+        <div id="s2-cursor" class="cursor">
+          <span id="s2-ripple" class="ripple"></span>
+          <svg width="46" height="64" viewBox="0 0 18 25"><path d="M1.5 1.5v19.2l5-4.6 3.6 7.6 3.1-1.4-3.5-7.4h6.8z" fill="#fff" stroke="#0e1633" stroke-width="1.5" stroke-linejoin="round" /></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const APP = { x: 800, y: 70 };
+      const cursorTo = (x, y, at, duration = 0.8) =>
+        tl.to('#s2-cursor', { x, y, duration, ease: 'power3.inOut' }, at);
+      const click = (at) => {
+        tl.fromTo('#s2-cursor svg', { scale: 1 }, { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1, ease: 'power2.out', transformOrigin: '5px 3px' }, at);
+        tl.fromTo('#s2-ripple', { scale: 0.2, opacity: 0.7 }, { scale: 2.2, opacity: 0, duration: 0.45, ease: 'power2.out' }, at);
+      };
+
+      // Enter: rises from below while the hero tilts away
+      tl.fromTo('#s2-world', { y: 1080 }, { y: 0, duration: 0.5, ease: 'expo.out' }, 0);
+      tl.fromTo('#s2-ground', { scale: 1 }, { scale: 1.025, duration: 10.02, ease: 'sine.inOut' }, 0);
+      tl.set(['#s2-title-b', '#s2-count-5', '#s2-badge-1', '#s2-card-homepod', '#s2-flyer-box'], { opacity: 0 }, 0);
+      tl.set('#s2-cursor', { x: 2000, y: 1180 }, 0);
+
+      // Title A
+      tl.fromTo('#s2-title-a', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.3, ease: 'power3.out' }, 0.5);
+
+      // Cursor picks the "Audio" category
+      const audio = { x: APP.x + 842, y: APP.y + 278 };
+      cursorTo(audio.x, audio.y, 1.26, 0.9);
+      click(2.94);
+      tl.to('#s2-chip-audio', { backgroundColor: '#0e1633', borderColor: '#0e1633', color: '#ffffff', duration: 0.12 }, 2.94);
+      tl.to('#s2-chip-tout', { backgroundColor: 'rgba(0,0,0,0)', borderColor: '#c9cfda', color: '#0e1633', duration: 0.12 }, 2.94);
+      tl.set('#s2-count-21', { opacity: 0 }, 2.96);
+      tl.set('#s2-count-5', { opacity: 1 }, 2.96);
+      // The grid re-sorts (as GSAP Flip does on the site): non-audio cards leave, HomePod mini arrives
+      tl.to(['#s2-card-watch', '.s2-row2'], { scale: 0.85, opacity: 0, duration: 0.35, ease: 'power2.in' }, 2.96);
+      tl.fromTo('#s2-card-homepod', { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: 'expo.out' }, 3.2);
+
+      // Add AirPods Max to the cart
+      const add = { x: APP.x + 412 + 235, y: APP.y + 340 + 514 };
+      cursorTo(add.x, add.y, 4.2, 0.8);
+      click(6.02);
+      tl.fromTo('#s2-add', { scale: 1 }, { scale: 0.94, duration: 0.08, yoyo: true, repeat: 1 }, 6.02);
+      tl.set('#s2-title-a', { opacity: 0 }, 6.04);
+      tl.fromTo('#s2-title-b', { opacity: 1, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: 0.3, ease: 'power3.out' }, 6.04);
+
+      // The photo flies into the cart: different eases on x and y draw a curve
+      tl.set('#s2-flyer-box', { opacity: 1 }, 6.04);
+      tl.to('#s2-flyer-box', { x: 1066 - 582, duration: 0.75, ease: 'power1.inOut' }, 6.05);
+      tl.to('#s2-flyer-box', { y: 50 - 510, duration: 0.75, ease: 'back.in(1.6)' }, 6.05);
+      tl.to('#s2-flyer-box', { scale: 0.1, rotation: 14, duration: 0.75, ease: 'power2.in' }, 6.05);
+      tl.set('#s2-flyer-box', { opacity: 0 }, 6.8);
+      tl.set('#s2-badge-0', { opacity: 0 }, 6.8);
+      tl.set('#s2-badge-1', { opacity: 1 }, 6.8);
+      tl.fromTo('#s2-badge', { scale: 1.8 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1, 0.35)' }, 6.8);
+
+      // Open the cart
+      cursorTo(APP.x + 990, APP.y + 52, 7.84, 0.8);
+      click(9.5);
+
+      window.__timelines['s2'] = tl;
+    })();
+  </script>
+</template>

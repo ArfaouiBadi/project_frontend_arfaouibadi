@@ -1,0 +1,151 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s1-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s1-ground {
+      position: absolute;
+      inset: -40px;
+      background: radial-gradient(120% 90% at 62% 0%, var(--ink-soft) 0%, var(--ink) 62%);
+    }
+    /* Soft beams from the top, like the site's LightRays background */
+    #s1-beams {
+      position: absolute;
+      left: 1080px;
+      top: -260px;
+      width: 600px;
+      height: 1300px;
+      transform-origin: 50% 0%;
+    }
+    .s1-beam {
+      position: absolute;
+      top: 0;
+      width: 230px;
+      height: 1250px;
+      background: linear-gradient(to bottom, rgba(199, 208, 255, 0.34), rgba(199, 208, 255, 0) 78%);
+      filter: blur(38px);
+      transform-origin: 50% 0%;
+    }
+    #s1-title {
+      position: absolute;
+      left: 150px;
+      top: 250px;
+      font-family: var(--font-display);
+      font-size: 104px;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+    }
+    #s1-title .line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 6px;
+      white-space: nowrap;
+    }
+    #s1-title .ch {
+      display: inline-block;
+    }
+    #s1-lede {
+      position: absolute;
+      left: 150px;
+      top: 640px;
+      width: 640px;
+      font-family: var(--font-body);
+      font-size: 32px;
+      line-height: 1.45;
+      color: var(--on-ink-muted);
+    }
+    #s1-product {
+      position: absolute;
+      left: 1020px;
+      top: 170px;
+      width: 700px;
+      height: 700px;
+    }
+    #s1-product img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 50px 60px rgba(0, 0, 0, 0.5));
+    }
+    #s1-pool {
+      position: absolute;
+      left: 1110px;
+      top: 800px;
+      width: 520px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(199, 208, 255, 0.4), rgba(199, 208, 255, 0));
+    }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+    <div id="s1-clip" class="clip" data-start="0" data-duration="6.52" data-layout-allow-overflow style="position: absolute; inset: 0">
+    <div id="s1-stage">
+      <div id="s1-ground"></div>
+      <div id="s1-beams" data-layout-ignore>
+        <div class="s1-beam" style="left: 40px; rotate: -16deg"></div>
+        <div class="s1-beam" style="left: 190px; rotate: -2deg"></div>
+        <div class="s1-beam" style="left: 330px; rotate: 13deg"></div>
+      </div>
+      <div id="s1-pool"></div>
+      <div id="s1-product"><img src="assets/products/airpods-max.webp" alt="AirPods Max Argent" /></div>
+      <h1 id="s1-title">
+        <span class="line">Le bon</span>
+        <span class="line">matériel,</span>
+        <span class="line">sans détour.</span>
+      </h1>
+      <p id="s1-lede">Ordinateurs, smartphones, tablettes et audio des marques que vous connaissez.</p>
+    </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // Split each title line into characters for the letter-by-letter rise (as on the site)
+      document.querySelectorAll('#s1-title .line').forEach((line) => {
+        line.innerHTML = [...line.textContent]
+          .map((c) => `<span class="ch">${c === ' ' ? '&nbsp;' : c}</span>`)
+          .join('');
+      });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Frame 0 already shows the product in the light (it is the thumbnail)
+      tl.fromTo('#s1-ground', { scale: 1.06 }, { scale: 1, duration: 6.52, ease: 'sine.inOut' }, 0);
+      tl.fromTo('#s1-beams', { opacity: 0.55, rotation: -3 }, { opacity: 1, rotation: 3, duration: 6.52, ease: 'sine.inOut' }, 0);
+      tl.fromTo(
+        '#s1-product',
+        { y: 60, scale: 0.92, opacity: 0.85, filter: 'blur(6px)' },
+        { y: 0, scale: 1, opacity: 1, filter: 'blur(0px)', duration: 1.2, ease: 'expo.out' },
+        0,
+      );
+      tl.fromTo('#s1-pool', { scaleX: 0.35, opacity: 0.3 }, { scaleX: 1, opacity: 1, duration: 1.3, ease: 'expo.out' }, 0.1);
+      // Keeps floating after it lands
+      tl.to('#s1-product', { y: -18, rotation: -1.5, duration: 4.6, ease: 'sine.inOut' }, 1.25);
+
+      tl.fromTo(
+        '#s1-title .ch',
+        { yPercent: 110 },
+        { yPercent: 0, duration: 0.6, ease: 'expo.out', stagger: 0.028 },
+        0.35,
+      );
+      tl.fromTo(
+        '#s1-lede',
+        { clipPath: 'inset(0 100% 0 0)' },
+        { clipPath: 'inset(0 0% 0 0)', duration: 0.5, ease: 'power3.out' },
+        1.75,
+      );
+
+      // Exit: the camera tilts down to the shop (the next scene rises from below)
+      tl.to('#s1-stage', { y: -1080, filter: 'blur(12px)', duration: 0.5, ease: 'power2.in' }, 6.02);
+
+      window.__timelines['s1'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,276 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s7-world {
+      position: absolute;
+      inset: 0;
+      background: var(--cobalt);
+      color: #fff;
+      font-family: var(--font-body);
+      overflow: hidden;
+    }
+    .s7-title {
+      position: absolute;
+      left: 150px;
+      top: 120px;
+      font-family: var(--font-display);
+      font-size: 76px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    .s7-abs {
+      position: absolute;
+    }
+    .s7-group {
+      position: absolute;
+      inset: 0;
+    }
+    .s7-node {
+      position: absolute;
+      width: 380px;
+      border-radius: 28px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .s7-node b {
+      position: absolute;
+      left: 32px;
+      top: 30px;
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    .s7-node span {
+      position: absolute;
+      left: 32px;
+      font-size: 24px;
+      color: var(--muted);
+    }
+    .s7-label {
+      position: absolute;
+      font-size: 22px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .s7-dot {
+      position: absolute;
+      left: -11px;
+      top: -11px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .s7-count {
+      position: absolute;
+      top: 360px;
+    }
+    .s7-count b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 280px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+    .s7-count strong {
+      display: block;
+      margin-top: 20px;
+      font-size: 40px;
+      font-weight: 700;
+    }
+    .s7-count span {
+      display: block;
+      margin-top: 8px;
+      font-size: 28px;
+      opacity: 0.85;
+    }
+    .s7-step {
+      position: absolute;
+      top: 556px;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+    }
+    .s7-step .fill {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .s7-step svg {
+      position: absolute;
+      left: 22px;
+      top: 22px;
+    }
+    .s7-step-label {
+      position: absolute;
+      top: 676px;
+      width: 300px;
+      text-align: center;
+    }
+    .s7-step-label strong {
+      display: block;
+      font-size: 30px;
+      font-weight: 700;
+    }
+    .s7-step-label span {
+      display: block;
+      margin-top: 6px;
+      font-size: 23px;
+      opacity: 0.8;
+    }
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1920" data-height="1080">
+    <div id="s7-clip" class="clip" data-start="0" data-duration="17.94" data-layout-allow-overflow style="position: absolute; inset: 0">
+      <div id="s7-world">
+        <h2 id="s7-title-a" class="s7-title">React, Express,<br />MongoDB, Stripe</h2>
+        <h2 id="s7-title-b" class="s7-title">91 tests<br />automatisés</h2>
+        <h2 id="s7-title-c" class="s7-title">Docker et<br />GitHub Actions</h2>
+
+        <!-- A: the architecture, with the order travelling through it -->
+        <div id="s7-arch" class="s7-group">
+          <svg class="s7-abs" style="left: 0; top: 0" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+            <path id="s7-l1" d="M530 555H770" stroke="#fff" stroke-width="4" stroke-dasharray="240" stroke-dashoffset="240" />
+            <path id="s7-l2" d="M1150 555H1390" stroke="#fff" stroke-width="4" stroke-dasharray="240" stroke-dashoffset="240" />
+            <path id="s7-l3" d="M960 640V800" stroke="#fff" stroke-width="4" stroke-dasharray="160" stroke-dashoffset="160" />
+          </svg>
+          <div id="s7-n-react" class="s7-node" style="left: 150px; top: 470px; height: 170px"><b>React</b><span style="top: 106px">Vite et TypeScript</span></div>
+          <div id="s7-n-api" class="s7-node" style="left: 770px; top: 470px; height: 170px"><b>API Express</b><span style="top: 106px">Node.js, JWT, Mongoose</span></div>
+          <div id="s7-n-db" class="s7-node" style="left: 1390px; top: 470px; height: 170px"><b>MongoDB</b><span style="top: 106px">Atlas, 4 collections</span></div>
+          <div id="s7-n-stripe" class="s7-node" style="left: 770px; top: 800px; height: 150px"><b>Stripe</b><span style="top: 96px">PaymentIntents</span></div>
+
+          <span id="s7-lab1" class="s7-label" style="left: 530px; top: 506px; width: 240px; text-align: center">POST /api/checkout</span>
+          <span id="s7-lab2" class="s7-label" style="left: 1150px; top: 506px; width: 240px; text-align: center">commande : pending</span>
+          <span id="s7-lab2b" class="s7-label" style="left: 1150px; top: 506px; width: 240px; text-align: center">commande : paid</span>
+          <span id="s7-lab3" class="s7-label" style="left: 990px; top: 704px">PaymentIntent</span>
+          <span id="s7-lab4" class="s7-label" style="left: 690px; top: 704px; width: 240px; text-align: right">webhook signé</span>
+
+          <div id="s7-d1" class="s7-abs"><span class="s7-dot"></span></div>
+          <div id="s7-d2" class="s7-abs"><span class="s7-dot"></span></div>
+          <div id="s7-d3" class="s7-abs"><span class="s7-dot"></span></div>
+          <div id="s7-d4" class="s7-abs"><span class="s7-dot"></span></div>
+          <div id="s7-d5" class="s7-abs"><span class="s7-dot"></span></div>
+        </div>
+
+        <!-- B: the real test counts from the repo -->
+        <div id="s7-tests" class="s7-group">
+          <div class="s7-count" style="left: 150px">
+            <b id="s7-n-back">0</b>
+            <strong>tests backend</strong>
+            <span>Jest, Supertest, MongoDB en mémoire</span>
+          </div>
+          <div class="s7-count" style="left: 1000px">
+            <b id="s7-n-front">0</b>
+            <strong>tests frontend</strong>
+            <span>Jest et Testing Library</span>
+          </div>
+        </div>
+
+        <!-- C: the GitHub Actions pipeline, as defined in .github/workflows/ci.yml -->
+        <div id="s7-ci" class="s7-group">
+          <svg class="s7-abs" style="left: 0; top: 0" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+            <path d="M344 600H1576" stroke="rgba(255,255,255,0.35)" stroke-width="4" stroke-dasharray="10 12" />
+            <path id="s7-progress" d="M344 600H1576" stroke="#fff" stroke-width="6" stroke-dasharray="1232" stroke-dashoffset="1232" />
+          </svg>
+          <div class="s7-step" style="left: 300px"><span class="fill"></span><svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#3246ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          <div class="s7-step" style="left: 711px"><span class="fill"></span><svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#3246ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          <div class="s7-step" style="left: 1122px"><span class="fill"></span><svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#3246ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          <div class="s7-step" style="left: 1532px"><span class="fill"></span><svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#3246ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          <div class="s7-step-label" style="left: 194px"><strong>Tests backend</strong><span>46 tests</span></div>
+          <div class="s7-step-label" style="left: 605px"><strong>Tests frontend</strong><span>45 tests</span></div>
+          <div class="s7-step-label" style="left: 1016px"><strong>Build</strong><span>TypeScript et Vite</span></div>
+          <div class="s7-step-label" style="left: 1426px"><strong>Images Docker</strong><span>API et front</span></div>
+          <span id="s7-ci-caption" class="s7-abs" style="left: 0; top: 860px; width: 1920px; text-align: center; font-size: 32px; font-weight: 600">GitHub Actions, à chaque push sur main</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const wipe = (sel, at) =>
+        tl.fromTo(sel, { opacity: 1, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: 0.3, ease: 'power3.out' }, at);
+      // A white dot runs along a connector, visible only while it travels
+      const travel = (id, from, to, at, duration) => {
+        tl.set(id, { opacity: 1, x: from[0], y: from[1] }, at);
+        tl.to(id, { x: to[0], y: to[1], duration, ease: 'power2.inOut' }, at);
+        tl.set(id, { opacity: 0 }, at + duration);
+      };
+
+      // Enter: the cobalt world wipes in from the left over the admin
+      tl.fromTo('#s7-world', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.5, ease: 'power2.inOut' }, 0);
+      tl.set(['#s7-title-a', '#s7-title-b', '#s7-title-c', '.s7-label', '#s7-d1', '#s7-d2', '#s7-d3', '#s7-d4', '#s7-d5', '#s7-ci-caption'], { opacity: 0 }, 0);
+      tl.set('#s7-tests', { y: 760 }, 0);
+      tl.set('#s7-ci', { y: 760 }, 0);
+      tl.set('.s7-step .fill, .s7-step svg', { scale: 0 }, 0);
+
+      // A: nodes, connectors, then the order's journey
+      wipe('#s7-title-a', 0.56);
+      tl.fromTo('.s7-node', { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'expo.out', stagger: 0.15 }, 0.3);
+      tl.to('#s7-l1', { strokeDashoffset: 0, duration: 0.5, ease: 'power2.inOut' }, 0.9);
+      tl.to('#s7-l2', { strokeDashoffset: 0, duration: 0.5, ease: 'power2.inOut' }, 1.05);
+      tl.to('#s7-l3', { strokeDashoffset: 0, duration: 0.4, ease: 'power2.inOut' }, 1.2);
+
+      wipe('#s7-lab1', 2.24);
+      travel('#s7-d1', [530, 555], [770, 555], 2.24, 0.6);
+      wipe('#s7-lab2', 3.36);
+      travel('#s7-d2', [1150, 555], [1390, 555], 3.36, 0.54);
+      wipe('#s7-lab3', 4.34);
+      travel('#s7-d3', [975, 640], [975, 800], 4.34, 0.5);
+      wipe('#s7-lab4', 5.32);
+      travel('#s7-d4', [945, 800], [945, 640], 5.32, 0.5);
+      travel('#s7-d5', [1150, 555], [1390, 555], 6.16, 0.44);
+      tl.set('#s7-lab2', { opacity: 0 }, 6.6);
+      tl.set('#s7-lab2b', { opacity: 1 }, 6.6);
+      tl.fromTo('#s7-n-db', { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.out' }, 6.6);
+
+      // B: the test counts
+      tl.to('#s7-arch', { y: -1100, filter: 'blur(12px)', duration: 0.42, ease: 'power3.in' }, 7.28);
+      tl.set('#s7-title-a', { opacity: 0 }, 7.3);
+      wipe('#s7-title-b', 7.3);
+      tl.to('#s7-tests', { y: 0, duration: 0.5, ease: 'expo.out' }, 7.4);
+      const counts = { back: 0, front: 0 };
+      tl.fromTo(
+        counts,
+        { back: 0, front: 0 },
+        {
+          back: 46,
+          front: 45,
+          duration: 1.16,
+          ease: 'power2.out',
+          onUpdate: () => {
+            document.getElementById('s7-n-back').textContent = Math.round(counts.back);
+            document.getElementById('s7-n-front').textContent = Math.round(counts.front);
+          },
+        },
+        7.84,
+      );
+
+      // C: the pipeline steps turn green one after another
+      tl.to('#s7-tests', { y: -1100, filter: 'blur(12px)', duration: 0.42, ease: 'power3.in' }, 11.0);
+      tl.set('#s7-title-b', { opacity: 0 }, 11.0);
+      wipe('#s7-title-c', 11.0);
+      tl.to('#s7-ci', { y: 0, duration: 0.5, ease: 'expo.out' }, 11.1);
+      [11.84, 12.68, 13.52, 14.36].forEach((at, i) => {
+        tl.to(`.s7-step:nth-of-type(${i + 1}) .fill`, { scale: 1, duration: 0.35, ease: 'back.out(2)' }, at);
+        tl.to(`.s7-step:nth-of-type(${i + 1}) svg`, { scale: 1, duration: 0.4, ease: 'back.out(2.5)' }, at + 0.08);
+        if (i < 3) tl.to('#s7-progress', { strokeDashoffset: 1232 - (1232 / 3) * (i + 1), duration: 0.6, ease: 'power2.inOut' }, at + 0.2);
+      });
+      wipe('#s7-ci-caption', 14.8);
+
+      // Exit: the world drops away as the end card falls in from the top
+      tl.to('#s7-world', { y: 1080, duration: 0.5, ease: 'power2.in' }, 17.44);
+
+      window.__timelines['s7'] = tl;
+    })();
+  </script>
+</template>

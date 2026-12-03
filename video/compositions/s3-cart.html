@@ -1,0 +1,326 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s3-world {
+      position: absolute;
+      inset: 0;
+    }
+    #s3-ground {
+      position: absolute;
+      inset: -30px;
+      background: var(--ground);
+    }
+    .s3-title {
+      position: absolute;
+      left: 140px;
+      top: 360px;
+      font-family: var(--font-display);
+      font-size: 76px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    #s3-app {
+      position: absolute;
+      left: 800px;
+      top: 70px;
+      width: 1240px;
+      height: 1100px;
+      border-radius: 30px 0 0 0;
+      background: var(--lab);
+      box-shadow: 0 40px 90px -40px rgba(14, 22, 51, 0.45);
+      overflow: hidden;
+      font-family: var(--font-body);
+      color: var(--ink);
+    }
+    .s3-header {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1240px;
+      height: 100px;
+      background: var(--ink);
+    }
+    .s3-wordmark {
+      position: absolute;
+      left: 44px;
+      top: 30px;
+      font-family: var(--font-display);
+      font-size: 34px;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .s3-nav {
+      position: absolute;
+      top: 34px;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--on-ink-muted);
+    }
+    .s3-cart {
+      position: absolute;
+      left: 880px;
+      top: 20px;
+      width: 222px;
+      height: 60px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 26px;
+      font-weight: 600;
+    }
+    .s3-cart svg {
+      position: absolute;
+      left: 20px;
+      top: 16px;
+    }
+    .s3-cart .label {
+      position: absolute;
+      left: 58px;
+      top: 13px;
+    }
+    #s3-badge {
+      position: absolute;
+      left: 166px;
+      top: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--cobalt);
+      font-size: 22px;
+      font-weight: 800;
+    }
+    #s3-badge span,
+    .s3-qty-value span {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+    .s3-h2 {
+      position: absolute;
+      left: 48px;
+      top: 136px;
+      font-family: var(--font-display);
+      font-size: 66px;
+      letter-spacing: -0.03em;
+    }
+    .s3-card {
+      position: absolute;
+      left: 48px;
+      width: 1060px;
+      border-radius: 30px;
+      background: var(--surface);
+      box-shadow: 0 2px 3px rgba(14, 22, 51, 0.05), 0 26px 56px -30px rgba(14, 22, 51, 0.28);
+    }
+    .s3-media {
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      width: 138px;
+      height: 138px;
+      border-radius: 20px;
+      background: var(--stage);
+    }
+    .s3-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10%;
+    }
+    .s3-abs {
+      position: absolute;
+    }
+    .s3-qty {
+      position: absolute;
+      left: 590px;
+      top: 55px;
+      width: 196px;
+      height: 60px;
+      border-radius: 999px;
+      background: var(--lab);
+    }
+    .s3-qty .b {
+      position: absolute;
+      top: 6px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--surface);
+      font-size: 28px;
+      display: grid;
+      place-items: center;
+    }
+    .s3-qty-value {
+      position: absolute;
+      left: 74px;
+      top: 6px;
+      width: 48px;
+      height: 48px;
+      font-size: 27px;
+      font-weight: 700;
+    }
+    .s3-money {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    #s3-checkout {
+      position: absolute;
+      left: 32px;
+      top: 214px;
+      width: 996px;
+      height: 70px;
+      border-radius: 999px;
+      background: var(--cobalt);
+      color: #fff;
+      font-size: 26px;
+      font-weight: 650;
+      display: grid;
+      place-items: center;
+    }
+    .cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      z-index: 60;
+    }
+    .cursor svg {
+      position: absolute;
+      left: -5px;
+      top: -3px;
+      filter: drop-shadow(0 6px 10px rgba(14, 22, 51, 0.35));
+    }
+    .cursor .ripple {
+      position: absolute;
+      left: -34px;
+      top: -34px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(50, 70, 255, 0.35);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div id="s3-clip" class="clip" data-start="0" data-duration="6.1" data-layout-allow-overflow style="position: absolute; inset: 0">
+      <div id="s3-world">
+        <div id="s3-ground"></div>
+        <h2 id="s3-title" class="s3-title">Votre panier,<br />gardé en base</h2>
+
+        <div id="s3-app">
+          <div class="s3-header">
+            <span class="s3-wordmark">TechShop</span>
+            <span class="s3-nav" style="left: 560px">Catalogue</span>
+            <span class="s3-nav" style="left: 732px">Connexion</span>
+            <div class="s3-cart">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="9.5" cy="19.5" r="1.4" fill="currentColor" />
+                <circle cx="17" cy="19.5" r="1.4" fill="currentColor" />
+              </svg>
+              <span class="label" style="color: #fff">Panier</span>
+              <div id="s3-badge"><span id="s3-badge-1">1</span><span id="s3-badge-2">2</span></div>
+            </div>
+          </div>
+
+          <div class="s3-h2">Panier</div>
+
+          <div class="s3-card" style="top: 250px; height: 170px">
+            <div class="s3-media"><img src="assets/products/airpods-max.webp" alt="" /></div>
+            <span class="s3-abs" style="left: 180px; top: 34px; font-size: 21px; font-weight: 600; color: var(--muted)">Apple</span>
+            <span class="s3-abs" style="left: 180px; top: 62px; font-size: 27px; font-weight: 700">AirPods Max Argent</span>
+            <span class="s3-abs" style="left: 180px; top: 104px; font-size: 21px; color: var(--muted)">579,00 € l'unité</span>
+            <div class="s3-qty">
+              <span class="b" style="left: 6px; opacity: 0.4">−</span>
+              <div id="s3-qty-value" class="s3-qty-value"><span id="s3-qty-1">1</span><span id="s3-qty-2">2</span></div>
+              <span id="s3-plus" class="b" style="left: 142px">+</span>
+            </div>
+            <span id="s3-subtotal" class="s3-abs s3-money" style="left: 790px; top: 66px; width: 160px; font-size: 27px">579,00 €</span>
+            <span class="s3-abs" style="left: 968px; top: 70px; font-size: 20px; color: var(--muted); text-decoration: underline">Supprimer</span>
+          </div>
+
+          <div class="s3-card" style="top: 446px; height: 310px">
+            <span class="s3-abs" style="left: 32px; top: 28px; font-size: 26px; font-weight: 700">Récapitulatif</span>
+            <span class="s3-abs" style="left: 32px; top: 88px; font-size: 24px">Livraison</span>
+            <span class="s3-abs" style="left: 900px; top: 88px; width: 128px; text-align: right; font-size: 24px">Offerte</span>
+            <span class="s3-abs" style="left: 32px; top: 132px; width: 996px; height: 2px; background: var(--lab)"></span>
+            <span class="s3-abs" style="left: 32px; top: 152px; font-size: 28px; font-weight: 650">Total</span>
+            <span id="s3-total" class="s3-abs s3-money" style="left: 728px; top: 142px; width: 300px; font-size: 42px">579,00 €</span>
+            <div id="s3-checkout">Passer au paiement</div>
+          </div>
+        </div>
+
+        <div id="s3-cursor" class="cursor">
+          <span id="s3-ripple" class="ripple"></span>
+          <svg width="46" height="64" viewBox="0 0 18 25"><path d="M1.5 1.5v19.2l5-4.6 3.6 7.6 3.1-1.4-3.5-7.4h6.8z" fill="#fff" stroke="#0e1633" stroke-width="1.5" stroke-linejoin="round" /></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const euros = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
+      const cursorTo = (x, y, at, duration = 0.8) => tl.to('#s3-cursor', { x, y, duration, ease: 'power3.inOut' }, at);
+      const click = (at) => {
+        tl.fromTo('#s3-cursor svg', { scale: 1 }, { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1, ease: 'power2.out', transformOrigin: '5px 3px' }, at);
+        tl.fromTo('#s3-ripple', { scale: 0.2, opacity: 0.7 }, { scale: 2.2, opacity: 0, duration: 0.45, ease: 'power2.out' }, at);
+      };
+
+      // Enter: an iris opens from the cart button that was just clicked
+      tl.fromTo(
+        '#s3-world',
+        { clipPath: 'circle(0px at 1791px 120px)' },
+        { clipPath: 'circle(2400px at 1791px 120px)', duration: 0.5, ease: 'power2.inOut' },
+        0,
+      );
+      tl.fromTo('#s3-ground', { scale: 1 }, { scale: 1.025, duration: 6.1, ease: 'sine.inOut' }, 0);
+      tl.set(['#s3-badge-2', '#s3-qty-2'], { opacity: 0 }, 0);
+      tl.set('#s3-cursor', { x: 1791, y: 122 }, 0);
+
+      tl.fromTo('#s3-title', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.3, ease: 'power3.out' }, 0.56);
+
+      // "+": quantity 2, totals count up, badge follows
+      cursorTo(1604, 405, 1.26, 0.8);
+      click(2.8);
+      tl.fromTo('#s3-plus', { scale: 1 }, { scale: 0.9, duration: 0.08, yoyo: true, repeat: 1 }, 2.8);
+      tl.set('#s3-qty-1', { opacity: 0 }, 2.82);
+      tl.set('#s3-qty-2', { opacity: 1 }, 2.82);
+      tl.fromTo('#s3-qty-value', { scale: 1.5 }, { scale: 1, duration: 0.5, ease: 'elastic.out(1, 0.4)' }, 2.82);
+      const money = { v: 579 };
+      tl.fromTo(
+        money,
+        { v: 579 },
+        {
+          v: 1158,
+          duration: 0.5,
+          ease: 'power2.out',
+          onUpdate: () => {
+            const text = euros.format(Math.round(money.v));
+            document.getElementById('s3-subtotal').textContent = text;
+            document.getElementById('s3-total').textContent = text;
+          },
+        },
+        2.82,
+      );
+      tl.set('#s3-badge-1', { opacity: 0 }, 2.82);
+      tl.set('#s3-badge-2', { opacity: 1 }, 2.82);
+      tl.fromTo('#s3-badge', { scale: 1.8 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1, 0.35)' }, 2.82);
+
+      // Checkout: the button press; the next scene turns this button into the payment panel
+      cursorTo(1378, 765, 3.64, 0.8);
+      click(5.46);
+      tl.fromTo('#s3-checkout', { scale: 1 }, { scale: 0.97, duration: 0.08, yoyo: true, repeat: 1 }, 5.46);
+
+      window.__timelines['s3'] = tl;
+    })();
+  </script>
+</template>

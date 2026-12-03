@@ -1,0 +1,416 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s6-world {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+    }
+    #s6-ground {
+      position: absolute;
+      inset: -30px;
+      background: var(--ground);
+    }
+    .s6-title {
+      position: absolute;
+      left: 140px;
+      top: 330px;
+      font-family: var(--font-display);
+      font-size: 76px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    #s6-app {
+      position: absolute;
+      left: 800px;
+      top: 70px;
+      width: 1240px;
+      height: 1100px;
+      border-radius: 30px 0 0 0;
+      background: var(--lab);
+      box-shadow: 0 40px 90px -40px rgba(14, 22, 51, 0.45);
+      overflow: hidden;
+    }
+    .s6-abs {
+      position: absolute;
+    }
+    .s6-header {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1240px;
+      height: 100px;
+      background: var(--ink);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--on-ink-muted);
+    }
+    .s6-nav-item {
+      position: absolute;
+      left: 0;
+      width: 230px;
+      height: 54px;
+      padding-left: 18px;
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 54px;
+      color: var(--muted);
+    }
+    #s6-active {
+      position: absolute;
+      left: 0;
+      top: 56px;
+      width: 230px;
+      height: 54px;
+      border-radius: 12px;
+      background: var(--ink);
+    }
+    #s6-main {
+      position: absolute;
+      left: 300px;
+      top: 136px;
+      width: 820px;
+      height: 960px;
+      overflow: hidden;
+    }
+    .s6-h {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: var(--font-display);
+      font-size: 52px;
+      letter-spacing: -0.03em;
+    }
+    .s6-panel {
+      position: absolute;
+      border-radius: 28px;
+      background: var(--surface);
+      box-shadow: 0 2px 3px rgba(14, 22, 51, 0.05), 0 26px 56px -30px rgba(14, 22, 51, 0.28);
+    }
+    .s6-kpi-label {
+      position: absolute;
+      left: 24px;
+      top: 22px;
+      font-size: 20px;
+      font-weight: 550;
+      color: var(--muted);
+    }
+    .s6-kpi-value {
+      position: absolute;
+      left: 24px;
+      top: 58px;
+      font-size: 34px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .s6-bar {
+      fill: var(--cobalt);
+    }
+    .s6-axis {
+      fill: var(--muted);
+      font-size: 16px;
+      font-family: var(--font-body);
+    }
+    #s6-tip {
+      position: absolute;
+      left: 1560px;
+      top: 500px;
+      width: 290px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 20px;
+      line-height: 1.4;
+      z-index: 20;
+    }
+    .s6-chip {
+      position: absolute;
+      top: 90px;
+      height: 50px;
+      border-radius: 999px;
+      border: 2px solid var(--silver);
+      font-size: 21px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+    }
+    .s6-row {
+      position: absolute;
+      left: 0;
+      width: 790px;
+      height: 86px;
+      border-top: 1px solid var(--lab);
+      font-size: 21px;
+    }
+    .s6-row > span {
+      position: absolute;
+      white-space: nowrap;
+    }
+    .s6-status {
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 650;
+    }
+    .s6-paid {
+      background: #dcf3e6;
+      color: #0d6b3d;
+    }
+    .s6-pending {
+      background: #fff1d6;
+      color: #8a5300;
+    }
+    .s6-failed {
+      background: #ffe3dc;
+      color: #b3301a;
+    }
+    .cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      z-index: 60;
+    }
+    .cursor svg {
+      position: absolute;
+      left: -5px;
+      top: -3px;
+      filter: drop-shadow(0 6px 10px rgba(14, 22, 51, 0.35));
+    }
+    .cursor .ripple {
+      position: absolute;
+      left: -34px;
+      top: -34px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(50, 70, 255, 0.35);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1920" data-height="1080">
+    <div id="s6-clip" class="clip" data-start="0" data-duration="10.58" data-layout-allow-overflow style="position: absolute; inset: 0">
+      <div id="s6-world">
+        <div id="s6-ground"></div>
+        <h2 id="s6-title-a" class="s6-title">De l'autre<br />côté, l'admin</h2>
+        <h2 id="s6-title-b" class="s6-title">Commandes,<br />produits,<br />clients</h2>
+
+        <div id="s6-app">
+          <div class="s6-header">
+            <span class="s6-abs" style="left: 44px; top: 30px; font-family: var(--font-display); font-size: 34px; color: #fff; letter-spacing: -0.02em">TechShop</span>
+            <span class="s6-abs" style="left: 430px; top: 34px">Catalogue</span>
+            <span class="s6-abs" style="left: 592px; top: 34px; color: #fff">Admin</span>
+            <span class="s6-abs" style="left: 694px; top: 34px">Mon compte</span>
+            <div class="s6-abs" style="left: 880px; top: 20px; width: 222px; height: 60px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: #fff">
+              <svg class="s6-abs" style="left: 20px; top: 16px" width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="9.5" cy="19.5" r="1.4" fill="currentColor" />
+                <circle cx="17" cy="19.5" r="1.4" fill="currentColor" />
+              </svg>
+              <span class="s6-abs" style="left: 58px; top: 13px">Panier</span>
+              <span class="s6-abs" style="left: 166px; top: 10px; width: 40px; height: 40px; border-radius: 999px; background: var(--cobalt); font-size: 22px; font-weight: 800; display: grid; place-items: center">0</span>
+            </div>
+          </div>
+
+          <div class="s6-abs" style="left: 40px; top: 140px; width: 230px">
+            <span class="s6-abs" style="left: 0; top: 0; font-family: var(--font-display); font-size: 25px; color: var(--ink)">Administration</span>
+            <div id="s6-active"></div>
+            <span id="s6-nav-ov" class="s6-nav-item" style="top: 56px; color: #fff">Vue d'ensemble</span>
+            <span class="s6-nav-item" style="top: 116px">Produits</span>
+            <span id="s6-nav-orders" class="s6-nav-item" style="top: 176px">Commandes</span>
+            <span class="s6-nav-item" style="top: 236px">Clients</span>
+          </div>
+
+          <div id="s6-main">
+            <!-- Overview (demo figures) -->
+            <div id="s6-ov" class="s6-abs" style="left: 0; top: 0; width: 820px; height: 960px">
+              <span class="s6-h">Vue d'ensemble</span>
+              <div class="s6-panel" style="left: 0; top: 90px; width: 250px; height: 130px">
+                <span class="s6-kpi-label">Chiffre d'affaires</span>
+                <span id="s6-kpi-rev" class="s6-kpi-value">0,00 €</span>
+              </div>
+              <div class="s6-panel" style="left: 270px; top: 90px; width: 250px; height: 130px">
+                <span class="s6-kpi-label">Commandes payées</span>
+                <span id="s6-kpi-orders" class="s6-kpi-value">0</span>
+              </div>
+              <div class="s6-panel" style="left: 540px; top: 90px; width: 250px; height: 130px">
+                <span class="s6-kpi-label">Panier moyen</span>
+                <span id="s6-kpi-basket" class="s6-kpi-value">0,00 €</span>
+              </div>
+              <div class="s6-panel" style="left: 0; top: 250px; width: 790px; height: 430px">
+                <span class="s6-abs" style="left: 28px; top: 26px; font-size: 22px; font-weight: 700">Chiffre d'affaires des 14 derniers jours</span>
+                <svg id="s6-chart" class="s6-abs" style="left: 28px; top: 78px" width="734" height="330" viewBox="0 0 734 330"></svg>
+              </div>
+            </div>
+
+            <!-- Orders -->
+            <div id="s6-orders" class="s6-abs" style="left: 0; top: 0; width: 820px; height: 960px">
+              <span class="s6-h">Commandes</span>
+              <div class="s6-chip" style="left: 0; width: 120px; background: var(--ink); border-color: var(--ink); color: #fff">Toutes</div>
+              <div class="s6-chip" style="left: 132px; width: 126px">Payées</div>
+              <div class="s6-chip" style="left: 270px; width: 160px">En attente</div>
+              <div class="s6-chip" style="left: 442px; width: 150px">Échouées</div>
+              <div class="s6-panel" style="left: 0; top: 170px; width: 790px; height: 560px; overflow: hidden">
+                <div class="s6-abs" style="left: 0; top: 22px; width: 790px; font-size: 18px; font-weight: 600; color: var(--muted)">
+                  <span class="s6-abs" style="left: 24px">N°</span>
+                  <span class="s6-abs" style="left: 150px">Date</span>
+                  <span class="s6-abs" style="left: 320px">Client</span>
+                  <span class="s6-abs" style="left: 520px; width: 140px; text-align: right">Total</span>
+                  <span class="s6-abs" style="left: 680px">Statut</span>
+                </div>
+                <div id="s6-row-new" class="s6-row" style="top: 66px">
+                  <span style="left: 24px; top: 18px; font-weight: 700">7F3A9C21</span>
+                  <span style="left: 150px; top: 18px">3 déc., 14:32</span>
+                  <span style="left: 320px; top: 12px">Camille Martin</span>
+                  <span style="left: 320px; top: 44px; font-size: 16px; color: var(--muted)">camille.martin@exemple.fr</span>
+                  <span style="left: 520px; top: 18px; width: 140px; text-align: right; font-weight: 800">1 158,00 €</span>
+                  <span class="s6-status s6-paid" style="left: 680px; top: 22px">Payée</span>
+                </div>
+                <div class="s6-row s6-old" style="top: 66px">
+                  <span style="left: 24px; top: 18px; font-weight: 700">A45B0156</span>
+                  <span style="left: 150px; top: 18px">3 déc., 12:07</span>
+                  <span style="left: 320px; top: 18px; color: var(--muted)">Invité</span>
+                  <span style="left: 520px; top: 18px; width: 140px; text-align: right; font-weight: 800">399,00 €</span>
+                  <span class="s6-status s6-paid" style="left: 680px; top: 22px">Payée</span>
+                </div>
+                <div class="s6-row s6-old" style="top: 152px">
+                  <span style="left: 24px; top: 18px; font-weight: 700">C81D2E44</span>
+                  <span style="left: 150px; top: 18px">2 déc., 18:45</span>
+                  <span style="left: 320px; top: 12px">Léa Bernard</span>
+                  <span style="left: 320px; top: 44px; font-size: 16px; color: var(--muted)">lea.bernard@exemple.fr</span>
+                  <span style="left: 520px; top: 18px; width: 140px; text-align: right; font-weight: 800">99,00 €</span>
+                  <span class="s6-status s6-pending" style="left: 680px; top: 22px">En attente</span>
+                </div>
+                <div class="s6-row s6-old" style="top: 238px">
+                  <span style="left: 24px; top: 18px; font-weight: 700">9E0F7B13</span>
+                  <span style="left: 150px; top: 18px">2 déc., 09:12</span>
+                  <span style="left: 320px; top: 18px; color: var(--muted)">Invité</span>
+                  <span style="left: 520px; top: 18px; width: 140px; text-align: right; font-weight: 800">1 099,00 €</span>
+                  <span class="s6-status s6-paid" style="left: 680px; top: 22px">Payée</span>
+                </div>
+                <div class="s6-row s6-old" style="top: 324px">
+                  <span style="left: 24px; top: 18px; font-weight: 700">5B2A8C90</span>
+                  <span style="left: 150px; top: 18px">1 déc., 21:30</span>
+                  <span style="left: 320px; top: 12px">Hugo Petit</span>
+                  <span style="left: 320px; top: 44px; font-size: 16px; color: var(--muted)">hugo.petit@exemple.fr</span>
+                  <span style="left: 520px; top: 18px; width: 140px; text-align: right; font-weight: 800">549,00 €</span>
+                  <span class="s6-status s6-failed" style="left: 680px; top: 22px">Échouée</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="s6-tip">
+          <strong>jeudi 3 décembre</strong><br />
+          2 316,00 €<br />
+          <span style="color: var(--on-ink-muted)">2 commandes payées</span>
+        </div>
+
+        <div id="s6-cursor" class="cursor">
+          <span id="s6-ripple" class="ripple"></span>
+          <svg width="46" height="64" viewBox="0 0 18 25"><path d="M1.5 1.5v19.2l5-4.6 3.6 7.6 3.1-1.4-3.5-7.4h6.8z" fill="#fff" stroke="#0e1633" stroke-width="1.5" stroke-linejoin="round" /></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const euros = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
+      const cursorTo = (x, y, at, duration = 0.8) => tl.to('#s6-cursor', { x, y, duration, ease: 'power3.inOut' }, at);
+      const click = (at) => {
+        tl.fromTo('#s6-cursor svg', { scale: 1 }, { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1, ease: 'power2.out', transformOrigin: '5px 3px' }, at);
+        tl.fromTo('#s6-ripple', { scale: 0.2, opacity: 0.7 }, { scale: 2.2, opacity: 0, duration: 0.45, ease: 'power2.out' }, at);
+      };
+      // Only the first count of an element may render at build time; later ones wait for their turn
+      const countTo = (id, from, to, at, duration, format, first = true) => {
+        const s = { v: from };
+        tl.fromTo(s, { v: from }, { v: to, duration, ease: 'power2.out', immediateRender: first, onUpdate: () => (document.getElementById(id).textContent = format(s.v)) }, at);
+      };
+
+      // Revenue chart: 14 days of demo data in euros; today's bar grows when the new order lands
+      const NS = 'http://www.w3.org/2000/svg';
+      const chart = document.getElementById('s6-chart');
+      const values = [1299, 0, 2316, 549, 0, 1799, 3498, 899, 0, 1158, 2097, 579, 1403, 1158];
+      const days = ['20 nov.', '21 nov.', '22 nov.', '23 nov.', '24 nov.', '25 nov.', '26 nov.', '27 nov.', '28 nov.', '29 nov.', '30 nov.', '1 déc.', '2 déc.', '3 déc.'];
+      const MAX = 5000, LEFT = 64, BASE = 280, PLOT_H = 270, BAND = (734 - LEFT) / 14, BAR = 24;
+      const h = (v) => (v / MAX) * PLOT_H;
+      const el = (tag, attrs, text) => {
+        const node = document.createElementNS(NS, tag);
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+        if (text) node.textContent = text;
+        chart.appendChild(node);
+        return node;
+      };
+      [0, 2500, 5000].forEach((t) => {
+        el('line', { x1: LEFT, x2: 734, y1: BASE - h(t), y2: BASE - h(t), stroke: '#e8ebf0', 'stroke-width': 1.5 });
+        el('text', { class: 's6-axis', x: LEFT - 10, y: BASE - h(t) + 5, 'text-anchor': 'end' }, t === 0 ? '0 €' : t === 2500 ? '2,5 k€' : '5 k€');
+      });
+      const bars = values.map((v, i) => {
+        const x = LEFT + i * BAND + (BAND - BAR) / 2;
+        if (i % 2 === 1) el('text', { class: 's6-axis', x: x + BAR / 2, y: 312, 'text-anchor': 'middle' }, days[i]);
+        return el('rect', { class: 's6-bar', x, y: BASE - h(v), width: BAR, height: h(v), rx: 4 });
+      });
+
+      // Enter: an iris opens from the confirmed order
+      tl.fromTo('#s6-world', { clipPath: 'circle(0px at 1310px 540px)' }, { clipPath: 'circle(1500px at 1310px 540px)', duration: 0.55, ease: 'power2.inOut' }, 0);
+      tl.fromTo('#s6-ground', { scale: 1 }, { scale: 1.025, duration: 10.58, ease: 'sine.inOut' }, 0);
+      tl.set(['#s6-title-b', '#s6-tip', '#s6-row-new'], { opacity: 0 }, 0);
+      tl.set('#s6-orders', { y: 960 }, 0);
+      tl.set('#s6-cursor', { x: 2000, y: 980 }, 0);
+      tl.fromTo('#s6-title-a', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.3, ease: 'power3.out' }, 0.56);
+
+      countTo('s6-kpi-rev', 0, 17612, 0.7, 1.2, (v) => euros.format(Math.round(v)));
+      countTo('s6-kpi-orders', 0, 14, 0.7, 1.2, (v) => String(Math.round(v)));
+      countTo('s6-kpi-basket', 0, 1258, 0.7, 1.2, (v) => euros.format(Math.round(v)));
+      // Bars grow from the baseline by animating their own height (no transform on SVG rects)
+      bars.forEach((bar, i) => {
+        const v = values[i];
+        tl.fromTo(bar, { attr: { y: BASE, height: 0 } }, { attr: { y: BASE - h(v), height: h(v) }, duration: 0.6, ease: 'expo.out' }, 0.84 + i * 0.04);
+      });
+
+      // The paid order arrives: today's bar and the KPIs move
+      const today = bars[13];
+      tl.to(today, { attr: { y: BASE - h(2316), height: h(2316) }, duration: 0.5, ease: 'expo.out' }, 3.08);
+      countTo('s6-kpi-rev', 17612, 18770, 3.08, 0.6, (v) => euros.format(Math.round(v)), false);
+      countTo('s6-kpi-orders', 14, 15, 3.08, 0.3, (v) => String(Math.round(v)), false);
+      countTo('s6-kpi-basket', 1258, 1251.33, 3.08, 0.6, (v) => euros.format(v), false);
+
+      // Hover today's bar
+      cursorTo(1838, 704, 3.4, 0.7);
+      tl.set('#s6-tip', { opacity: 1 }, 4.15);
+      tl.fromTo('#s6-tip', { y: 10 }, { y: 0, duration: 0.25, ease: 'expo.out' }, 4.15);
+
+      // Open "Commandes"
+      cursorTo(955, 413, 5.3, 0.8);
+      click(6.4);
+      tl.set('#s6-tip', { opacity: 0 }, 6.4);
+      tl.to('#s6-active', { y: 120, duration: 0.35, ease: 'power3.inOut' }, 6.4);
+      tl.to('#s6-nav-ov', { color: '#566078', duration: 0.2 }, 6.4);
+      tl.to('#s6-nav-orders', { color: '#ffffff', duration: 0.2 }, 6.5);
+      tl.to('#s6-ov', { y: -960, duration: 0.35, ease: 'power3.in' }, 6.4);
+      tl.fromTo('#s6-orders', { y: 960 }, { y: 0, duration: 0.5, ease: 'expo.out' }, 6.46);
+      tl.set('#s6-title-a', { opacity: 0 }, 6.4);
+      tl.fromTo('#s6-title-b', { opacity: 1, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: 0.3, ease: 'power3.out' }, 6.4);
+
+      // The new paid order slides in at the top
+      tl.to('.s6-old', { y: 86, duration: 0.35, ease: 'power3.out' }, 7.24);
+      tl.set('#s6-row-new', { opacity: 1 }, 7.3);
+      tl.fromTo('#s6-row-new', { x: -40, clipPath: 'inset(0 100% 0 0)' }, { x: 0, clipPath: 'inset(0 0% 0 0)', duration: 0.45, ease: 'expo.out' }, 7.3);
+      tl.fromTo('#s6-row-new .s6-paid', { scale: 1.6 }, { scale: 1, duration: 0.5, ease: 'back.out(2.5)' }, 7.55);
+      tl.to('#s6-cursor', { x: 1400, y: 760, duration: 1.2, ease: 'power2.inOut' }, 7.7);
+
+      window.__timelines['s6'] = tl;
+    })();
+  </script>
+</template>

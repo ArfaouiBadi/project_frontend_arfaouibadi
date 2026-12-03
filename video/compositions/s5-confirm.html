@@ -1,0 +1,160 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s5-world {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+    }
+    #s5-ground {
+      position: absolute;
+      inset: -30px;
+      background: var(--ground);
+    }
+    .s5-title {
+      position: absolute;
+      left: 140px;
+      top: 330px;
+      font-family: var(--font-display);
+      font-size: 76px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    #s5-card {
+      position: absolute;
+      left: 820px;
+      top: 150px;
+      width: 980px;
+      height: 780px;
+      border-radius: 36px;
+      background: var(--surface);
+      box-shadow: 0 2px 3px rgba(14, 22, 51, 0.05), 0 40px 80px -36px rgba(14, 22, 51, 0.35);
+    }
+    .s5-abs {
+      position: absolute;
+    }
+    .s5-rule {
+      position: absolute;
+      left: 56px;
+      width: 868px;
+      height: 2px;
+      background: var(--lab);
+    }
+    #s5-pending {
+      position: absolute;
+      left: 56px;
+      top: 170px;
+      font-size: 30px;
+      color: var(--muted);
+    }
+    #s5-dot {
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #b8860b;
+    }
+    #s5-done {
+      position: absolute;
+      left: 56px;
+      top: 140px;
+      width: 868px;
+      height: 112px;
+      color: var(--success);
+    }
+    #s5-packet {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 72px;
+      padding: 0 28px 0 36px;
+      border-radius: 16px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 72px;
+      white-space: nowrap;
+      z-index: 10;
+    }
+    #s5-packet::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 10px;
+      height: 72px;
+      border-radius: 16px 0 0 16px;
+      background: var(--cobalt);
+    }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1920" data-height="1080">
+    <div id="s5-clip" class="clip" data-start="0" data-duration="6.94" data-layout-allow-overflow style="position: absolute; inset: 0">
+      <div id="s5-world">
+        <div id="s5-ground"></div>
+        <h2 id="s5-title" class="s5-title">Confirmé par<br />le webhook<br />Stripe</h2>
+
+        <div id="s5-card">
+          <span class="s5-abs" style="left: 56px; top: 56px; font-family: var(--font-display); font-size: 48px; letter-spacing: -0.03em">Commande n° 7F3A9C21</span>
+          <div id="s5-pending"><span id="s5-dot"></span><span style="padding-left: 30px">Paiement en cours de confirmation…</span></div>
+          <div id="s5-done">
+            <svg class="s5-abs" style="left: 0; top: 0" width="112" height="112" viewBox="0 0 64 64">
+              <circle id="s5-check-ring" cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="176" stroke-dashoffset="176" transform="rotate(-90 32 32)" />
+              <path id="s5-check-tick" d="M20 33l8 8 16-17" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40" />
+            </svg>
+            <span class="s5-abs" style="left: 140px; top: 36px; font-size: 32px; font-weight: 700">Merci ! Votre paiement est confirmé.</span>
+          </div>
+          <div class="s5-rule" style="top: 300px"></div>
+          <span class="s5-abs" style="left: 56px; top: 334px; font-size: 28px; font-weight: 600">AirPods Max Argent <span style="color: var(--muted); font-weight: 400">× 2</span></span>
+          <span class="s5-abs" style="left: 624px; top: 334px; width: 300px; text-align: right; font-size: 28px; font-weight: 700">1 158,00 €</span>
+          <div class="s5-rule" style="top: 410px"></div>
+          <span class="s5-abs" style="left: 56px; top: 446px; font-size: 30px; font-weight: 650">Total payé</span>
+          <span class="s5-abs" style="left: 574px; top: 436px; width: 350px; text-align: right; font-size: 44px; font-weight: 800">1 158,00 €</span>
+          <span class="s5-abs" style="left: 56px; top: 600px; width: 420px; height: 76px; border-radius: 999px; background: var(--cobalt); color: #fff; font-size: 26px; font-weight: 650; display: grid; place-items: center">Continuer mes achats</span>
+        </div>
+
+        <!-- The real Stripe event that marks the order paid -->
+        <div id="s5-packet">payment_intent.succeeded</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const PAYOFF = 2.45;
+
+      // Enter: pushed in from the right as the payment whips away
+      tl.fromTo('#s5-world', { x: 1920 }, { x: 0, duration: 0.5, ease: 'expo.out' }, 0);
+      tl.set(['#s5-done', '#s5-title'], { opacity: 0 }, 0);
+      tl.fromTo('#s5-dot', { opacity: 1 }, { opacity: 0.25, duration: 0.4, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 0.5);
+
+      // The webhook event flies in and lands in the order
+      tl.fromTo('#s5-packet', { x: 2000, y: 330 }, { x: 1180, duration: 0.45, ease: 'expo.out' }, 1.2);
+      tl.to('#s5-packet', { scale: 0.3, opacity: 0, duration: 0.15, ease: 'power2.in' }, PAYOFF - 0.03);
+
+      // Payoff: pending becomes paid, the checkmark draws itself
+      tl.set('#s5-pending', { opacity: 0 }, PAYOFF);
+      tl.set('#s5-done', { opacity: 1 }, PAYOFF);
+      tl.fromTo('#s5-check-ring', { strokeDashoffset: 176 }, { strokeDashoffset: 0, duration: 0.5, ease: 'power2.out' }, PAYOFF);
+      tl.fromTo('#s5-check-tick', { strokeDashoffset: 40 }, { strokeDashoffset: 0, duration: 0.3, ease: 'power2.out' }, PAYOFF + 0.4);
+      tl.fromTo('#s5-done svg', { scale: 0.6 }, { scale: 1, duration: 0.6, ease: 'back.out(2.5)', transformOrigin: '50% 50%' }, PAYOFF);
+      tl.fromTo('#s5-card', { scale: 1 }, { scale: 1.02, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.out' }, PAYOFF);
+      tl.set('#s5-title', { opacity: 1 }, PAYOFF);
+      tl.fromTo('#s5-title', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.3, ease: 'power3.out' }, PAYOFF);
+
+      // Slow push on the confirmed order while it holds
+      tl.fromTo('#s5-ground', { scale: 1 }, { scale: 1.03, duration: 6.94, ease: 'sine.inOut' }, 0);
+      tl.to('#s5-card', { scale: 1.03, duration: 3.6, ease: 'sine.inOut' }, 3.3);
+
+      window.__timelines['s5'] = tl;
+    })();
+  </script>
+</template>

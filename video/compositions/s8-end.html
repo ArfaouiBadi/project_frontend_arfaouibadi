@@ -1,0 +1,111 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s8-world {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: var(--font-body);
+    }
+    #s8-ground {
+      position: absolute;
+      inset: -40px;
+      background: radial-gradient(120% 90% at 50% 0%, var(--ink-soft) 0%, var(--ink) 62%);
+    }
+    #s8-beams {
+      position: absolute;
+      left: 660px;
+      top: -260px;
+      width: 600px;
+      height: 1300px;
+      transform-origin: 50% 0%;
+    }
+    .s8-beam {
+      position: absolute;
+      top: 0;
+      width: 230px;
+      height: 1250px;
+      background: linear-gradient(to bottom, rgba(199, 208, 255, 0.3), rgba(199, 208, 255, 0) 78%);
+      filter: blur(38px);
+      transform-origin: 50% 0%;
+    }
+    #s8-mark {
+      position: absolute;
+      left: 0;
+      top: 300px;
+      width: 1920px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 220px;
+      line-height: 1;
+      letter-spacing: -0.045em;
+      color: #fff;
+    }
+    #s8-tagline {
+      position: absolute;
+      left: 0;
+      top: 586px;
+      width: 1920px;
+      text-align: center;
+      font-size: 42px;
+      font-weight: 500;
+      color: var(--on-ink-muted);
+    }
+    #s8-url {
+      position: absolute;
+      left: 420px;
+      top: 700px;
+      width: 1080px;
+      height: 92px;
+      border-radius: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 34px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1920" data-height="1080">
+    <div id="s8-clip" class="clip" data-start="0" data-duration="8.62" data-layout-allow-overflow style="position: absolute; inset: 0">
+      <div id="s8-world">
+        <div id="s8-ground"></div>
+        <div id="s8-beams" data-layout-ignore>
+          <div class="s8-beam" style="left: 40px; rotate: -16deg"></div>
+          <div class="s8-beam" style="left: 190px; rotate: -2deg"></div>
+          <div class="s8-beam" style="left: 330px; rotate: 13deg"></div>
+        </div>
+        <div id="s8-mark">TechShop</div>
+        <div id="s8-tagline">Boutique e-commerce fullstack</div>
+        <div id="s8-url">github.com/ArfaouiBadi/project_frontend_arfaouibadi</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const wipe = (sel, at, duration = 0.45) =>
+        tl.fromTo(sel, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration, ease: 'power3.out' }, at);
+
+      // Enter: falls in from the top as the stack drops away
+      tl.fromTo('#s8-world', { y: -1080 }, { y: 0, duration: 0.5, ease: 'expo.out' }, 0);
+      tl.fromTo('#s8-ground', { scale: 1.06 }, { scale: 1, duration: 8.62, ease: 'sine.inOut' }, 0);
+      tl.fromTo('#s8-beams', { opacity: 0.6, rotation: 3 }, { opacity: 1, rotation: -3, duration: 8.62, ease: 'sine.inOut' }, 0);
+
+      // The wordmark lands on the impact, then the tagline and the repository
+      wipe('#s8-mark', 0.7);
+      tl.fromTo('#s8-mark', { scale: 1.06 }, { scale: 1, duration: 0.6, ease: 'expo.out' }, 0.7);
+      wipe('#s8-tagline', 1.5, 0.4);
+      wipe('#s8-url', 2.2, 0.4);
+      tl.fromTo('#s8-url', { y: 16 }, { y: 0, duration: 0.4, ease: 'expo.out' }, 2.2);
+
+      window.__timelines['s8'] = tl;
+    })();
+  </script>
+</template>
