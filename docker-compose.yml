@@ -13,6 +13,7 @@ services:
       MONGODB_URI: mongodb://mongo:27017/techshop
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
       STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
+      JWT_SECRET: ${JWT_SECRET}
       CLIENT_URL: http://localhost:8080
     ports:
       - "5000:5000"

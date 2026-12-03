@@ -7,6 +7,8 @@ const getStripe = require('../src/stripe');
 const Product = require('../src/models/Product');
 const Cart = require('../src/models/Cart');
 const Order = require('../src/models/Order');
+const User = require('../src/models/User');
+const { signToken } = require('../src/auth');
 const db = require('./db');
 
 beforeAll(db.connect);
@@ -52,6 +54,19 @@ describe('POST /api/checkout', () => {
     expect(create).toHaveBeenCalledWith(expect.objectContaining({ amount: 105000, currency: 'eur' }));
     const order = await Order.findById(res.body.orderId);
     expect(order).toMatchObject({ status: 'pending', total: 105000, paymentIntentId: 'pi_test_123' });
+  });
+
+  it('links the order to the customer when logged in', async () => {
+    mockPaymentIntent();
+    const user = await User.create({ name: 'Alice', email: 'alice@example.com', passwordHash: 'x:y' });
+    const p = await Product.create({ name: 'Mouse', category: 'Accessories', price: 2500, stock: 5 });
+    const cart = await cartWith([p, 1]);
+
+    const res = await request(app)
+      .post('/api/checkout')
+      .set('Authorization', `Bearer ${signToken(user)}`)
+      .send({ cartId: cart.id });
+    expect((await Order.findById(res.body.orderId)).user.toString()).toBe(user.id);
   });
 
   it('rejects an empty or unknown cart', async () => {

@@ -16,7 +16,12 @@ async function checkQuantity(productId, quantity) {
   if (quantity > product.stock) throw httpError(400, `Only ${product.stock} "${product.name}" left in stock`);
 }
 
-const send = async (res, cart, status = 200) => res.status(status).json(await cart.populate('items.product'));
+async function send(res, cart, status = 200) {
+  await cart.populate('items.product');
+  // A product deleted by an admin populates as null: drop it (persisted on the next save)
+  cart.items = cart.items.filter((i) => i.product);
+  res.status(status).json(cart);
+}
 
 router.post('/', async (req, res) => send(res, await Cart.create({}), 201));
 

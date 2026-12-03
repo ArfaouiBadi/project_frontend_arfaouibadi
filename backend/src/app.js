@@ -13,12 +13,15 @@ app.use('/api/products', require('./routes/products'));
 app.use('/api/cart', require('./routes/cart'));
 app.use('/api/checkout', require('./routes/checkout'));
 app.use('/api/orders', require('./routes/orders'));
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/admin', require('./routes/admin'));
 
 app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
 
 // Express 5 forwards errors thrown in async handlers here
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
+  if (err.code === 11000) err.status = 409; // unique index violation, e.g. two sign-ups with the same e-mail at once
   const status = err.status ?? (['ValidationError', 'CastError'].includes(err.name) ? 400 : 500);
   // Messages of errors we raised on purpose (httpError) are safe to show; unexpected ones are not
   const expected = err.status !== undefined || status < 500;
