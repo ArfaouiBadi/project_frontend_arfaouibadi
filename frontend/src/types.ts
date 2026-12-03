@@ -2,11 +2,14 @@
 export interface Product {
   _id: string;
   name: string;
+  brand: string;
   description: string;
   price: number;
   category: string;
   stock: number;
   image: string;
+  images: string[];
+  specs: { label: string; value: string }[];
 }
 
 export interface CartItem {

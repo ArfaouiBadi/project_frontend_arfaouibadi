@@ -2,7 +2,7 @@
 
 Boutique en ligne de produits informatiques : catalogue, panier, paiement Stripe (mode test) et confirmation de commande.
 
-**Stack :** React 19 + TypeScript (Vite) · Node.js 24 + Express 5 · MongoDB Atlas (Mongoose) · Stripe (PaymentIntents + Elements + webhooks) · Jest · Docker · GitHub Actions · Render / Vercel.
+**Stack :** React 19 + TypeScript (Vite) · GSAP + React Bits (animations) · Node.js 24 + Express 5 · MongoDB Atlas (Mongoose) · Stripe (PaymentIntents + Elements + webhooks) · Jest · Docker · GitHub Actions · Render / Vercel.
 
 ## Architecture
 
@@ -17,14 +17,17 @@ Monorepo (npm workspaces) en deux espaces :
 │   │   ├── app.js           Configuration Express (CORS, JSON, gestion d'erreurs)
 │   │   ├── server.js        Connexion MongoDB + démarrage
 │   │   ├── stripe.js        Client Stripe
-│   │   └── seed.js          Jeu de données de démonstration
+│   │   ├── data/            Catalogue : 21 produits réels (products.json)
+│   │   └── seed.js          Import du catalogue dans MongoDB
 │   ├── tests/               Jest + Supertest + MongoDB en mémoire
 │   └── Dockerfile
 ├── frontend/                Application React/TypeScript
 │   ├── src/
 │   │   ├── api.ts           Appels HTTP (Axios)
 │   │   ├── context/         CartContext (état global du panier)
-│   │   └── pages/           Catalogue, Panier, Paiement, Commande
+│   │   ├── components/      Header, Hero, cartes produit, composants React Bits
+│   │   ├── lib/motion.ts    GSAP (plugins, animation « vol vers le panier »)
+│   │   └── pages/           Accueil, Produit, Panier, Paiement, Commande
 │   ├── test/                Jest + Testing Library
 │   ├── Dockerfile           Build Vite servi par nginx
 │   └── vercel.json
@@ -76,9 +79,12 @@ Les erreurs sont renvoyées au format `{ "error": "message" }` avec le code HTTP
 - **Signature vérifiée sur le corps brut** : la route webhook est montée avec `express.raw()` *avant* `express.json()`.
 - **React Context plutôt que Redux** : l'état global se limite au panier ; un Context suffit et reste simple à maintenir.
 - **Express 5** : les erreurs des handlers `async` remontent automatiquement au middleware d'erreurs, sans `try/catch` répétés.
+- **Données réelles** : noms, marques et photos détourées des produits proviennent du jeu de données public [DummyJSON](https://dummyjson.com) ; les fiches techniques, descriptions en français et prix en euros ont été rédigés à la main (les poids et garanties du jeu de données sont aléatoires). Le tout est figé dans `backend/src/data/products.json` pour un seed reproductible.
+- **Animations (GSAP + [React Bits](https://reactbits.dev))** : une seule séquence d'ouverture (titre lettre par lettre avec `SplitText`, produit éclairé par `LightRays`), puis des animations qui répondent aux actions : filtres du catalogue réarrangés avec GSAP Flip, photo qui « vole » vers le panier, ligne du panier qui se replie à la suppression, coche dessinée à la confirmation du paiement. Composants React Bits utilisés : SplitText, LightRays, LogoLoop, SpotlightCard, Magnet, AnimatedContent (licence MIT + Commons Clause, mention conservée dans chaque fichier). Toutes les animations sont désactivées si le système demande de réduire les animations (`prefers-reduced-motion`).
+- **Typographie** : une seule famille, Archivo, dont l'axe de largeur est exploité (titres très étendus, texte courant normal, prix en chiffres tabulaires).
 - **Tests sans dépendances externes** : MongoDB en mémoire (`mongodb-memory-server`) ; Stripe : vrai SDK avec appel réseau mocké, et signatures de webhook générées comme le fait Stripe (la vérification est donc réellement testée).
 
-Bonus réalisés : décrémentation du stock après paiement, page de suivi de commande (`/orders/:id`).
+Bonus réalisés : décrémentation du stock après paiement, page de suivi de commande (`/orders/:id`), fiche produit avec galerie et caractéristiques (`/products/:id`).
 
 ## Installation locale
 
@@ -149,8 +155,8 @@ Front : http://localhost:8080 — API : http://localhost:5000/api
 ## Tests
 
 ```bash
-npm test -w backend    # 25 tests : produits, panier, checkout, webhook, commandes
-npm test -w frontend   # 27 tests : appels API, catalogue, panier, paiement, confirmation
+npm test -w backend    # 26 tests : produits, données du seed, panier, checkout, webhook, commandes
+npm test -w frontend   # 32 tests : appels API, catalogue, fiche produit, panier, paiement, confirmation
 ```
 
 ## CI/CD
@@ -189,5 +195,6 @@ Catalogue → ajout au panier → paiement avec `4242 4242 4242 4242` → page d
 
 ## Limites connues
 
+- Les photos produits sont servies par le CDN de DummyJSON : si ce service est indisponible, les images ne s'affichent plus.
 - Le stock est vérifié au checkout mais pas réservé : deux paiements simultanés sur la dernière unité peuvent le rendre négatif.
 - Pas d'authentification : le panier et la commande sont identifiés par leur id (non devinable). Piste d'amélioration : JWT pour lier panier et commandes à un utilisateur.

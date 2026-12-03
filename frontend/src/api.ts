@@ -6,7 +6,9 @@ export const http = axios.create({ baseURL: API_URL });
 
 export const getProducts = () => http.get<Product[]>('/products').then((r) => r.data);
 
-export const createCart = () => http.post<Cart>('/cart').then((r) => r.data);
+export const getProduct = (id: string) => http.get<Product>(`/products/${id}`).then((r) => r.data);
+
+export const createCart =() => http.post<Cart>('/cart').then((r) => r.data);
 
 export const getCart = (cartId: string) => http.get<Cart>(`/cart/${cartId}`).then((r) => r.data);
 

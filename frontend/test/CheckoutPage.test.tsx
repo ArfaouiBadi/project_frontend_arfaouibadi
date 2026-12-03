@@ -31,7 +31,7 @@ describe('CheckoutPage', () => {
     renderWithCart();
 
     expect(await screen.findByTestId('payment-element')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Payer' })).toBeDisabled(); // Stripe not loaded
+    expect(screen.getByRole('button', { name: /^Payer 1\s299,00\s€$/ })).toBeDisabled(); // Stripe not loaded
     expect(mocked.createCheckout).toHaveBeenCalledTimes(1);
     expect(mocked.createCheckout).toHaveBeenCalledWith('cart1');
   });

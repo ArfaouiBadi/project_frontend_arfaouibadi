@@ -1,47 +1,53 @@
-import { Link, NavLink, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import { useCart } from './context/CartContext';
-import ProductsPage from './pages/ProductsPage';
+import Header from './components/Header';
+import HomePage from './pages/HomePage';
+import ProductPage from './pages/ProductPage';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
 import OrderPage from './pages/OrderPage';
 
 export default function App() {
-  const { count, error } = useCart();
+  const { error } = useCart();
+  const { pathname } = useLocation();
+
+  // React Router keeps the scroll position between pages; start each page at the top
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <>
-      <header className="header">
-        <Link to="/" className="logo">
-          TechShop
-        </Link>
-        <nav>
-          <NavLink to="/" end>
-            Catalogue
-          </NavLink>
-          <NavLink to="/cart">Panier ({count})</NavLink>
-        </nav>
-      </header>
-      <main className="container">
-        {error && (
-          <p role="alert" className="error">
-            {error}
-          </p>
-        )}
+      <Header />
+      {error && (
+        <p role="alert" className="toast error">
+          {error}
+        </p>
+      )}
+      <main>
         <Routes>
-          <Route path="/" element={<ProductsPage />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/products/:id" element={<ProductPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/orders/:orderId" element={<OrderPage />} />
           <Route
             path="*"
             element={
-              <p>
+              <p className="container state">
                 Page introuvable. <Link to="/">Retour au catalogue</Link>
               </p>
             }
           />
         </Routes>
       </main>
+      <footer className="site-footer">
+        <div className="container">
+          <p>TechShop, projet de workshop fullstack. Paiements en mode test Stripe : aucune carte réelle n'est débitée.</p>
+          <p className="muted">Photos produits : DummyJSON. Animations : GSAP et React Bits.</p>
+        </div>
+      </footer>
     </>
   );
 }

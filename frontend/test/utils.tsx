@@ -19,7 +19,10 @@ export function renderPage(ui: ReactNode, { path = '/', route = '/' } = {}) {
 export const product = (overrides: Partial<Product> = {}): Product => ({
   _id: 'p1',
   name: 'Laptop Pro',
+  brand: 'Acme',
   description: '16 GB RAM',
+  images: ['laptop.png'],
+  specs: [{ label: 'Mémoire', value: '16 Go' }],
   price: 129900,
   category: 'Laptops',
   stock: 5,
