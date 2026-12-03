@@ -1,0 +1,748 @@
+[
+  {
+    "name": "MacBook Pro 14\" Gris sidéral",
+    "brand": "Apple",
+    "category": "Ordinateurs",
+    "price": 199900,
+    "stock": 8,
+    "description": "La puce M1 Pro et l'écran Liquid Retina XDR en font une machine de création capable de monter de la vidéo 4K sur batterie, en silence.",
+    "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/2.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+    ],
+    "specs": [
+      {
+        "label": "Écran",
+        "value": "14,2\" Liquid Retina XDR, 3024 × 1964"
+      },
+      {
+        "label": "Puce",
+        "value": "Apple M1 Pro, 8 cœurs CPU, 14 cœurs GPU"
+      },
+      {
+        "label": "Mémoire",
+        "value": "16 Go unifiée"
+      },
+      {
+        "label": "Stockage",
+        "value": "SSD 512 Go"
+      },
+      {
+        "label": "Autonomie",
+        "value": "Jusqu'à 17 h"
+      },
+      {
+        "label": "Poids",
+        "value": "1,6 kg"
+      }
+    ]
+  },
+  {
+    "name": "Asus Zenbook Pro Duo",
+    "brand": "Asus",
+    "category": "Ordinateurs",
+    "price": 219900,
+    "stock": 4,
+    "description": "Un second écran tactile au-dessus du clavier pour garder ses palettes, timelines ou outils à portée de doigt, sans encombrer l'écran OLED principal.",
+    "image": "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/1.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/3.webp"
+    ],
+    "specs": [
+      {
+        "label": "Écran",
+        "value": "15,6\" OLED 4K tactile + ScreenPad Plus 14\""
+      },
+      {
+        "label": "Processeur",
+        "value": "Intel Core i9-10980HK"
+      },
+      {
+        "label": "Graphique",
+        "value": "NVIDIA GeForce RTX 2060"
+      },
+      {
+        "label": "Mémoire",
+        "value": "32 Go"
+      },
+      {
+        "label": "Stockage",
+        "value": "SSD 1 To"
+      },
+      {
+        "label": "Poids",
+        "value": "2,5 kg"
+      }
+    ]
+  },
+  {
+    "name": "Huawei MateBook X Pro",
+    "brand": "Huawei",
+    "category": "Ordinateurs",
+    "price": 149900,
+    "stock": 11,
+    "description": "Un châssis en aluminium de 14,6 mm et un écran 3K tactile qui occupe 91 % de la façade : l'ultraportable pour travailler partout.",
+    "image": "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/1.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/2.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/3.webp"
+    ],
+    "specs": [
+      {
+        "label": "Écran",
+        "value": "13,9\" 3K tactile, 3000 × 2000"
+      },
+      {
+        "label": "Processeur",
+        "value": "Intel Core i7-10510U"
+      },
+      {
+        "label": "Mémoire",
+        "value": "16 Go"
+      },
+      {
+        "label": "Stockage",
+        "value": "SSD 1 To"
+      },
+      {
+        "label": "Épaisseur",
+        "value": "14,6 mm"
+      },
+      {
+        "label": "Poids",
+        "value": "1,33 kg"
+      }
+    ]
+  },
+  {
+    "name": "Lenovo Yoga 920",
+    "brand": "Lenovo",
+    "category": "Ordinateurs",
+    "price": 119900,
+    "stock": 6,
+    "description": "Sa charnière bracelet pivote à 360° : ordinateur pour écrire, tablette pour lire, chevalet pour présenter. Écran 4K tactile compatible stylet.",
+    "image": "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/1.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/2.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/3.webp"
+    ],
+    "specs": [
+      {
+        "label": "Écran",
+        "value": "13,9\" 4K UHD tactile, rotation 360°"
+      },
+      {
+        "label": "Processeur",
+        "value": "Intel Core i7-8550U"
+      },
+      {
+        "label": "Mémoire",
+        "value": "16 Go"
+      },
+      {
+        "label": "Stockage",
+        "value": "SSD 512 Go"
+      },
+      {
+        "label": "Ports",
+        "value": "2 × Thunderbolt 3, USB-A"
+      },
+      {
+        "label": "Poids",
+        "value": "1,37 kg"
+      }
+    ]
+  },
+  {
+    "name": "Dell XPS 13 9300",
+    "brand": "Dell",
+    "category": "Ordinateurs",
+    "price": 149900,
+    "stock": 9,
+    "description": "Des bordures InfinityEdge de 4 mm qui font tenir un écran 13,4\" dans le format d'un 12\". Clavier bord à bord et châssis usiné dans un bloc d'aluminium.",
+    "image": "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/1.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/2.webp",
+      "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/3.webp"
+    ],
+    "specs": [
+      {
+        "label": "Écran",
+        "value": "13,4\" FHD+ InfinityEdge, 16:10"
+      },
+      {
+        "label": "Processeur",
+        "value": "Intel Core i7-1065G7"
+      },
+      {
+        "label": "Mémoire",
+        "value": "16 Go LPDDR4x"
+      },
+      {
+        "label": "Stockage",
+        "value": "SSD 512 Go"
+      },
+      {
+        "label": "Autonomie",
+        "value": "Jusqu'à 18 h"
+      },
+      {
+        "label": "Poids",
+        "value": "1,2 kg"
+      }
+    ]
+  },
+  {
+    "name": "Amazon Echo Plus (2e génération)",
+    "brand": "Amazon",
+    "category": "Audio",
+    "price": 9900,
+    "stock": 2,
+    "description": "Une enceinte Alexa avec hub domotique Zigbee intégré : elle pilote directement ampoules et prises connectées, sans pont supplémentaire.",
+    "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/1.webp",
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/2.webp"
+    ],
+    "specs": [
+      {
+        "label": "Son",
+        "value": "Haut-parleur 3\", tweeter 0,8\""
+      },
+      {
+        "label": "Assistant",
+        "value": "Alexa"
+      },
+      {
+        "label": "Domotique",
+        "value": "Hub Zigbee intégré"
+      },
+      {
+        "label": "Capteur",
+        "value": "Température"
+      }
+    ]
+  },
+  {
+    "name": "AirPods (2e génération)",
+    "brand": "Apple",
+    "category": "Audio",
+    "price": 14900,
+    "stock": 25,
+    "description": "Appairage instantané avec vos appareils Apple et « Dis Siri » sans les mains. Le boîtier fournit plus de 24 h d'écoute.",
+    "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/1.webp",
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/2.webp",
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/3.webp"
+    ],
+    "specs": [
+      {
+        "label": "Type",
+        "value": "Écouteurs sans fil"
+      },
+      {
+        "label": "Puce",
+        "value": "Apple H1"
+      },
+      {
+        "label": "Autonomie",
+        "value": "5 h d'écoute, 24 h avec le boîtier"
+      },
+      {
+        "label": "Recharge",
+        "value": "Boîtier Lightning"
+      }
+    ]
+  },
+  {
+    "name": "AirPods Max Argent",
+    "brand": "Apple",
+    "category": "Audio",
+    "price": 57900,
+    "stock": 6,
+    "description": "Un casque circum-auriculaire à réduction de bruit active, avec audio spatial qui suit les mouvements de la tête. Arceau en maille et coussinets en mousse à mémoire de forme.",
+    "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/1.webp"
+    ],
+    "specs": [
+      {
+        "label": "Type",
+        "value": "Casque circum-auriculaire"
+      },
+      {
+        "label": "Réduction de bruit",
+        "value": "Active, mode Transparence"
+      },
+      {
+        "label": "Puce",
+        "value": "Apple H1 (× 2)"
+      },
+      {
+        "label": "Autonomie",
+        "value": "Jusqu'à 20 h"
+      },
+      {
+        "label": "Recharge",
+        "value": "Lightning"
+      }
+    ]
+  },
+  {
+    "name": "HomePod mini Gris sidéral",
+    "brand": "Apple",
+    "category": "Audio",
+    "price": 9900,
+    "stock": 15,
+    "description": "Un son à 360° qui remplit la pièce malgré ses 10 cm, Siri intégré, et la fonction Interphone pour parler d'une pièce à l'autre.",
+    "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/1.webp"
+    ],
+    "specs": [
+      {
+        "label": "Son",
+        "value": "Audio à 360°, haut-parleur large bande"
+      },
+      {
+        "label": "Assistant",
+        "value": "Siri"
+      },
+      {
+        "label": "Puce",
+        "value": "Apple S5"
+      },
+      {
+        "label": "Hauteur",
+        "value": "8,4 cm"
+      }
+    ]
+  },
+  {
+    "name": "Batterie externe MagSafe",
+    "brand": "Apple",
+    "category": "Accessoires",
+    "price": 10900,
+    "stock": 1,
+    "description": "Elle s'aimante au dos de l'iPhone et le recharge en déplacement. Branchée, elle recharge l'iPhone et elle-même en même temps.",
+    "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/1.webp",
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/2.webp"
+    ],
+    "specs": [
+      {
+        "label": "Fixation",
+        "value": "Magnétique MagSafe"
+      },
+      {
+        "label": "Puissance",
+        "value": "7,5 W sans fil, 15 W branchée"
+      },
+      {
+        "label": "Compatibilité",
+        "value": "iPhone 12 et ultérieurs"
+      },
+      {
+        "label": "Connectique",
+        "value": "Lightning"
+      }
+    ]
+  },
+  {
+    "name": "Apple Watch Series 4 Or",
+    "brand": "Apple",
+    "category": "Accessoires",
+    "price": 39900,
+    "stock": 4,
+    "description": "Électrocardiogramme au poignet, détection des chutes avec appel d'urgence et suivi d'activité, dans un boîtier en aluminium or.",
+    "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/1.webp",
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/2.webp",
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/3.webp"
+    ],
+    "specs": [
+      {
+        "label": "Boîtier",
+        "value": "44 mm, aluminium or"
+      },
+      {
+        "label": "Santé",
+        "value": "ECG, fréquence cardiaque, détection des chutes"
+      },
+      {
+        "label": "Étanchéité",
+        "value": "Jusqu'à 50 m"
+      },
+      {
+        "label": "Autonomie",
+        "value": "Jusqu'à 18 h"
+      }
+    ]
+  },
+  {
+    "name": "Beats Flex",
+    "brand": "Beats",
+    "category": "Audio",
+    "price": 4900,
+    "stock": 30,
+    "description": "Des écouteurs reliés par un câble souple : les embouts magnétiques se collent pour mettre la musique en pause quand vous les laissez pendre.",
+    "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/beats-flex-wireless-earphones/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/beats-flex-wireless-earphones/1.webp"
+    ],
+    "specs": [
+      {
+        "label": "Type",
+        "value": "Écouteurs intra-auriculaires"
+      },
+      {
+        "label": "Puce",
+        "value": "Apple W1"
+      },
+      {
+        "label": "Autonomie",
+        "value": "Jusqu'à 12 h"
+      },
+      {
+        "label": "Recharge",
+        "value": "USB-C"
+      }
+    ]
+  },
+  {
+    "name": "iPhone 13 Pro",
+    "brand": "Apple",
+    "category": "Smartphones",
+    "price": 109900,
+    "stock": 14,
+    "description": "L'écran ProMotion à 120 Hz rend chaque défilement fluide, et le triple appareil photo filme en mode Cinématique avec mise au point automatique.",
+    "image": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/3.webp"
+    ],
+    "specs": [
+      {
+        "label": "Écran",
+        "value": "6,1\" Super Retina XDR, ProMotion 120 Hz"
+      },
+      {
+        "label": "Puce",
+        "value": "A15 Bionic"
+      },
+      {
+        "label": "Stockage",
+        "value": "128 Go"
+      },
+      {
+        "label": "Photo",
+        "value": "Triple 12 Mpx : grand-angle, ultra grand-angle, téléobjectif 3×"
+      },
+      {
+        "label": "Connectivité",
+        "value": "5G, Wi-Fi 6"
+      }
+    ]
+  },
+  {
+    "name": "iPhone X",
+    "brand": "Apple",
+    "category": "Smartphones",
+    "price": 39900,
+    "stock": 5,
+    "description": "Le premier iPhone à écran bord à bord et Face ID. Reconditionné et testé, batterie remplacée.",
+    "image": "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/3.webp"
+    ],
+    "specs": [
+      {
+        "label": "Écran",
+        "value": "5,8\" Super Retina OLED"
+      },
+      {
+        "label": "Puce",
+        "value": "A11 Bionic"
+      },
+      {
+        "label": "Stockage",
+        "value": "64 Go"
+      },
+      {
+        "label": "Photo",
+        "value": "Double 12 Mpx, stabilisation optique"
+      },
+      {
+        "label": "État",
+        "value": "Reconditionné, batterie neuve"
+      }
+    ]
+  },
+  {
+    "name": "Oppo F19 Pro+ 5G",
+    "brand": "Oppo",
+    "category": "Smartphones",
+    "price": 39900,
+    "stock": 18,
+    "description": "Charge de 0 à 100 % en 48 minutes grâce au SuperVOOC 50 W, et la 5G pour un prix de milieu de gamme.",
+    "image": "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/3.webp"
+    ],
+    "specs": [
+      {
+        "label": "Écran",
+        "value": "6,43\" AMOLED, FHD+"
+      },
+      {
+        "label": "Processeur",
+        "value": "MediaTek Dimensity 800U"
+      },
+      {
+        "label": "Mémoire",
+        "value": "8 Go"
+      },
+      {
+        "label": "Stockage",
+        "value": "128 Go"
+      },
+      {
+        "label": "Charge",
+        "value": "SuperVOOC 50 W"
+      }
+    ]
+  },
+  {
+    "name": "Realme XT",
+    "brand": "Realme",
+    "category": "Smartphones",
+    "price": 32900,
+    "stock": 20,
+    "description": "Un capteur principal de 64 Mpx pour des photos détaillées, même recadrées, et une batterie de 4000 mAh qui tient la journée.",
+    "image": "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/3.webp"
+    ],
+    "specs": [
+      {
+        "label": "Écran",
+        "value": "6,4\" Super AMOLED"
+      },
+      {
+        "label": "Processeur",
+        "value": "Snapdragon 712"
+      },
+      {
+        "label": "Mémoire",
+        "value": "8 Go"
+      },
+      {
+        "label": "Stockage",
+        "value": "128 Go"
+      },
+      {
+        "label": "Photo",
+        "value": "Quadruple, capteur principal 64 Mpx"
+      }
+    ]
+  },
+  {
+    "name": "Samsung Galaxy S8",
+    "brand": "Samsung",
+    "category": "Smartphones",
+    "price": 29900,
+    "stock": 0,
+    "description": "L'écran Infinity incurvé sur les bords et une étanchéité IP68 dans un format compact qui tient dans la main.",
+    "image": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/3.webp"
+    ],
+    "specs": [
+      {
+        "label": "Écran",
+        "value": "5,8\" Super AMOLED Infinity"
+      },
+      {
+        "label": "Processeur",
+        "value": "Exynos 8895"
+      },
+      {
+        "label": "Mémoire",
+        "value": "4 Go"
+      },
+      {
+        "label": "Stockage",
+        "value": "64 Go"
+      },
+      {
+        "label": "Étanchéité",
+        "value": "IP68"
+      }
+    ]
+  },
+  {
+    "name": "Samsung Galaxy S10",
+    "brand": "Samsung",
+    "category": "Smartphones",
+    "price": 54900,
+    "stock": 12,
+    "description": "Trois capteurs pour passer du grand-angle à l'ultra grand-angle, un lecteur d'empreintes à ultrasons sous l'écran et la recharge sans fil inversée.",
+    "image": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/3.webp"
+    ],
+    "specs": [
+      {
+        "label": "Écran",
+        "value": "6,1\" Dynamic AMOLED, QHD+"
+      },
+      {
+        "label": "Processeur",
+        "value": "Exynos 9820"
+      },
+      {
+        "label": "Mémoire",
+        "value": "8 Go"
+      },
+      {
+        "label": "Stockage",
+        "value": "128 Go, extensible microSD"
+      },
+      {
+        "label": "Photo",
+        "value": "Triple 12 + 12 + 16 Mpx"
+      }
+    ]
+  },
+  {
+    "name": "Vivo X21",
+    "brand": "Vivo",
+    "category": "Smartphones",
+    "price": 44900,
+    "stock": 3,
+    "description": "Le lecteur d'empreintes est intégré sous l'écran : on déverrouille en posant le pouce sur la dalle, sans capteur au dos.",
+    "image": "https://cdn.dummyjson.com/product-images/smartphones/vivo-x21/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/smartphones/vivo-x21/1.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/vivo-x21/2.webp",
+      "https://cdn.dummyjson.com/product-images/smartphones/vivo-x21/3.webp"
+    ],
+    "specs": [
+      {
+        "label": "Écran",
+        "value": "6,28\" Super AMOLED"
+      },
+      {
+        "label": "Processeur",
+        "value": "Snapdragon 660"
+      },
+      {
+        "label": "Mémoire",
+        "value": "6 Go"
+      },
+      {
+        "label": "Stockage",
+        "value": "128 Go"
+      },
+      {
+        "label": "Déverrouillage",
+        "value": "Empreinte sous l'écran"
+      }
+    ]
+  },
+  {
+    "name": "iPad mini 2021 Lumière stellaire",
+    "brand": "Apple",
+    "category": "Tablettes",
+    "price": 54900,
+    "stock": 10,
+    "description": "La puissance de l'A15 Bionic dans une tablette qui tient dans une poche de veste. Compatible Apple Pencil 2, qui se fixe et se recharge sur la tranche.",
+    "image": "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/1.webp",
+      "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/2.webp",
+      "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/3.webp",
+      "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/4.webp"
+    ],
+    "specs": [
+      {
+        "label": "Écran",
+        "value": "8,3\" Liquid Retina"
+      },
+      {
+        "label": "Puce",
+        "value": "A15 Bionic"
+      },
+      {
+        "label": "Stockage",
+        "value": "64 Go"
+      },
+      {
+        "label": "Connectique",
+        "value": "USB-C"
+      },
+      {
+        "label": "Stylet",
+        "value": "Apple Pencil 2e génération (vendu séparément)"
+      }
+    ]
+  },
+  {
+    "name": "Samsung Galaxy Tab S8+",
+    "brand": "Samsung",
+    "category": "Tablettes",
+    "price": 89900,
+    "stock": 7,
+    "description": "Un grand écran AMOLED à 120 Hz et le S Pen inclus dans la boîte, pour prendre des notes ou dessiner avec une latence quasi nulle.",
+    "image": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/1.webp",
+    "images": [
+      "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/1.webp",
+      "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/2.webp",
+      "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/3.webp",
+      "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/4.webp"
+    ],
+    "specs": [
+      {
+        "label": "Écran",
+        "value": "12,4\" Super AMOLED, 120 Hz"
+      },
+      {
+        "label": "Processeur",
+        "value": "Snapdragon 8 Gen 1"
+      },
+      {
+        "label": "Mémoire",
+        "value": "8 Go"
+      },
+      {
+        "label": "Stockage",
+        "value": "128 Go"
+      },
+      {
+        "label": "Stylet",
+        "value": "S Pen inclus"
+      }
+    ]
+  }
+]

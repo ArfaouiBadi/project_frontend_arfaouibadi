@@ -31,7 +31,8 @@ router.post('/', async (req, res) => {
   } catch (err) {
     order.status = 'failed';
     await order.save();
-    throw err;
+    console.error('Stripe PaymentIntent creation failed:', err.message);
+    throw httpError(502, 'Le service de paiement est indisponible. Réessayez dans un instant.');
   }
 });
 

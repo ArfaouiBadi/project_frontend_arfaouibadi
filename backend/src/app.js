@@ -20,8 +20,10 @@ app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
   const status = err.status ?? (['ValidationError', 'CastError'].includes(err.name) ? 400 : 500);
-  if (status >= 500) console.error(err);
-  res.status(status).json({ error: status >= 500 ? 'Internal server error' : err.message });
+  // Messages of errors we raised on purpose (httpError) are safe to show; unexpected ones are not
+  const expected = err.status !== undefined || status < 500;
+  if (!expected) console.error(err);
+  res.status(status).json({ error: expected ? err.message : 'Internal server error' });
 });
 
 module.exports = app;

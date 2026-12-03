@@ -78,7 +78,8 @@ describe('POST /api/checkout', () => {
     const cart = await cartWith([p, 1]);
 
     const res = await request(app).post('/api/checkout').send({ cartId: cart.id });
-    expect(res.status).toBe(500);
+    expect(res.status).toBe(502);
+    expect(res.body.error).toMatch(/paiement est indisponible/);
     expect(await Order.findOne()).toMatchObject({ status: 'failed' });
   });
 });

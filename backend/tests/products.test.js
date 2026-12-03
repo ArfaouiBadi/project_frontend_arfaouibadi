@@ -46,6 +46,11 @@ describe('GET /api/products/:id', () => {
 });
 
 describe('Product model', () => {
+  it('accepts every product of the seed data', async () => {
+    const data = require('../src/data/products.json');
+    await expect(Product.insertMany(data)).resolves.toHaveLength(data.length);
+  });
+
   it('rejects a negative or non-integer price', async () => {
     await expect(Product.create({ ...laptop, price: -1 })).rejects.toThrow();
     await expect(Product.create({ ...laptop, price: 10.5 })).rejects.toThrow();
